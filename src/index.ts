@@ -48,6 +48,7 @@ export {
   ComboboxProps,
   normalizeText
 } from "./components/Combobox.ts"
+export { Command, CommandEvents, CommandGroup, CommandItem, CommandProps } from "./components/Command.ts"
 export {
   DateInput,
   DateInputControl,
