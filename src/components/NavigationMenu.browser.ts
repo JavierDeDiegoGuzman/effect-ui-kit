@@ -1,0 +1,128 @@
+import type { Page } from "playwright-core"
+import { describe, expect, it } from "vitest"
+import { ax, expectFocus, press, settle, useDemo } from "../../browser/harness.ts"
+
+const open = useDemo("NavigationMenu")
+
+const expanded = async (page: Page, name: string) => (await ax(page, "button", name))[0]!.props.expanded
+
+describe("NavigationMenu in a browser", () => {
+  it("is a named navigation landmark, with a current link and a disclosure trigger", async () => {
+    const { page, errors, close } = await open()
+    expect(await ax(page, "navigation", "Main")).toHaveLength(1)
+    expect(await ax(page, "link", "Home")).toHaveLength(1)
+    expect(await page.getByRole("link", { name: "Home" }).getAttribute("aria-current")).toBe("page")
+    const products = page.getByRole("button", { name: "Products" })
+    expect(await products.getAttribute("aria-controls")).toBe("demo-site-nav-panel-products")
+    expect(await expanded(page, "Products")).toBe(false)
+    expect(await ax(page, "link", /^Analytics/)).toHaveLength(0)
+    expect(errors).toEqual([])
+    await close()
+  })
+
+  it("a click opens the panel and shows its links; Escape closes it and returns focus to the trigger", async () => {
+    const { page, errors, close } = await open()
+    await page.getByRole("button", { name: "Products" }).click()
+    await settle(page)
+    expect(await expanded(page, "Products")).toBe(true)
+    expect(await ax(page, "link", /^Analytics/)).toHaveLength(1)
+    expect(await page.locator("#demo-site-nav-panel-products").isVisible()).toBe(true)
+    // The pointer is still on the trigger: the next click closes it.
+    await page.getByRole("button", { name: "Products" }).click()
+    await settle(page)
+    expect(await expanded(page, "Products")).toBe(false)
+    await page.getByRole("button", { name: "Products" }).click()
+    await settle(page)
+    expect(await expanded(page, "Products")).toBe(true)
+    await press(page, "Escape")
+    await settle(page)
+    expect(await expanded(page, "Products")).toBe(false)
+    expect(await ax(page, "link", /^Analytics/)).toHaveLength(0)
+    await expectFocus(page, "button", "Products")
+    expect(errors).toEqual([])
+    await close()
+  })
+
+  it("Enter opens the panel and Tab moves into it; Shift+Tab returns to the trigger", async () => {
+    const { page, errors, close } = await open()
+    const trigger = page.getByRole("button", { name: "Products" })
+    await trigger.focus()
+    await press(page, "Enter")
+    await settle(page)
+    expect(await expanded(page, "Products")).toBe(true)
+    await expectFocus(page, "button", "Products")
+    await press(page, "Tab")
+    await settle(page)
+    await expectFocus(page, "link", /^Analytics/)
+    expect(await expanded(page, "Products")).toBe(true)
+    await press(page, "Shift+Tab")
+    await settle(page)
+    await expectFocus(page, "button", "Products")
+    expect(await expanded(page, "Products")).toBe(true)
+    expect(errors).toEqual([])
+    await close()
+  })
+
+  it("ArrowDown opens a panel on its first link, and Tab past the last link closes it", async () => {
+    const { page, errors, close } = await open()
+    await page.getByRole("button", { name: "Products" }).focus()
+    await press(page, "ArrowDown")
+    await settle(page)
+    expect(await expanded(page, "Products")).toBe(true)
+    await expectFocus(page, "link", /^Analytics/)
+    await press(page, "ArrowDown")
+    await settle(page)
+    await expectFocus(page, "link", /^Reports/)
+    await press(page, "End")
+    await settle(page)
+    await expectFocus(page, "link", /^Integrations/)
+    await press(page, "Tab")
+    await settle(page)
+    expect(await expanded(page, "Products")).toBe(false)
+    expect(await ax(page, "link", /^Integrations/)).toHaveLength(0)
+    await expectFocus(page, "button", "Resources")
+    expect(errors).toEqual([])
+    await close()
+  })
+
+  it("hovering a trigger opens its panel, and leaving closes it", async () => {
+    const { page, errors, close } = await open()
+    await page.getByRole("button", { name: "Resources" }).hover()
+    await settle(page)
+    expect(await expanded(page, "Resources")).toBe(true)
+    expect(await ax(page, "link", "Guides")).toHaveLength(1)
+    // The panel sits inside the item, so moving into it keeps it open.
+    await page.locator("#demo-site-nav-panel-resources").hover()
+    await settle(page)
+    expect(await expanded(page, "Resources")).toBe(true)
+    await page.mouse.move(700, 700)
+    await settle(page)
+    expect(await expanded(page, "Resources")).toBe(false)
+    expect(await ax(page, "link", "Guides")).toHaveLength(0)
+    expect(errors).toEqual([])
+    await close()
+  })
+
+  it("a click on a panel link follows it", async () => {
+    const { page, errors, close } = await open()
+    await page.getByRole("button", { name: "Products" }).click()
+    await settle(page)
+    await page.getByRole("link", { name: /^Analytics/ }).click()
+    await settle(page)
+    expect(await page.evaluate(() => location.hash)).toBe("#analytics")
+    expect(errors).toEqual([])
+    await close()
+  })
+
+  it("at 390px the panel stays inside the viewport", async () => {
+    const { page, errors, close } = await open({ width: 390 })
+    await page.getByRole("button", { name: "Products" }).click()
+    await settle(page)
+    const panel = (await page.locator("#demo-site-nav-panel-products").boundingBox())!
+    expect(panel.x).toBeGreaterThanOrEqual(0)
+    expect(panel.x + panel.width).toBeLessThanOrEqual(390)
+    expect(panel.y).toBeGreaterThan(0)
+    expect(errors).toEqual([])
+    await close()
+  })
+})
