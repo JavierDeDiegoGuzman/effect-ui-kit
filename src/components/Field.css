@@ -1,0 +1,17 @@
+.ui-field { display: grid; gap: 6px; width: 100%; font: 400 var(--ui-text)/1.4 var(--ui-font); color: var(--ui-text-color); }
+.ui-field-label, .ui-label { font-size: var(--ui-text-sm); font-weight: 500; line-height: 1.4; }
+.ui-label { display: inline-block; cursor: pointer; user-select: none; }
+.ui-field-required, .ui-label-required { margin-left: 3px; color: var(--ui-danger); font-weight: 500; }
+.ui-field-select { box-sizing: border-box; width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); font: inherit; line-height: 1.4; transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease); }
+.ui-field-select:hover:enabled { border-color: var(--ui-border-strong); }
+.ui-field-select:focus { outline: none; border-color: var(--ui-border-strong); }
+.ui-field-select:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 1px; }
+.ui-field.is-error .ui-field-select { border-color: var(--ui-danger); }
+.ui-field-select:disabled { cursor: not-allowed; opacity: 0.5; }
+.ui-field-range { width: 100%; margin: 0; accent-color: var(--ui-primary); }
+.ui-field-range:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-field-checkbox { width: 16px; height: 16px; margin: 0; accent-color: var(--ui-primary); }
+.ui-field-checkbox:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-field-description, .ui-field-error { margin: 0; font-size: var(--ui-text-sm); line-height: 1.4; }
+.ui-field-description { color: var(--ui-muted); }
+.ui-field-error { color: var(--ui-danger); }
