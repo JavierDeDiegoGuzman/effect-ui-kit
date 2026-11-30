@@ -28,6 +28,7 @@ export {
   TabsProps,
   TabsTab
 } from "./components/Tabs.ts"
+export { Tooltip, type TooltipPlacement, type TooltipProps, type TooltipVariant } from "./components/Tooltip.ts"
 export {
   TextArea,
   type TextAreaProps,

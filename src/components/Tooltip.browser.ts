@@ -13,7 +13,9 @@ describe("Tooltip in a browser", () => {
     await settle(page)
     expect(await ax(page, "tooltip")).toHaveLength(1)
     expect((await ax(page, "tooltip"))[0]!.name).toBe("Bold")
-    expect((await ax(page, "button", "Bold"))[0]!.description).toBe("Bold")
+    // The tooltip repeats the name, so it is not read again as a description.
+    expect((await ax(page, "button", "Bold"))[0]!.description).toBe("")
+    expect((await ax(page, "button", "Share"))[0]!.description).toBe("Anyone with the link can view")
     await page.mouse.move(700, 600)
     await settle(page)
     expect(await ax(page, "tooltip")).toHaveLength(0)

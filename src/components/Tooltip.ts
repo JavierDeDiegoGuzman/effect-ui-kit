@@ -52,7 +52,8 @@ export const Tooltip = <Msg>(h: Html.H<Msg>, props: TooltipProps<Msg>) =>
       .class("ui-button", `ui-button-${props.variant ?? "ghost"}`, "ui-tooltip-trigger")
       .attr("type", "button")
       .attr("aria-label", props.label === undefined ? props.ariaLabel : undefined)
-      .attr("aria-describedby", props.id)
+      // When the tooltip only repeats the button's name, describing it too would read it twice.
+      .attr("aria-describedby", (props.label ?? props.ariaLabel) === props.text ? undefined : props.id)
       .on("click", () => props.onClick)
       .on("pointerenter", () => props.open ? undefined : props.onOpenChange(true))
       .on("pointerleave", () => props.open ? props.onOpenChange(false) : undefined)

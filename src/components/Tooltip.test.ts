@@ -30,7 +30,7 @@ const Harness = Html.component({
     h.div(
       Tooltip(h, {
         id: "tip",
-        text: "Bold",
+        text: "Make the text bold",
         open: model.open,
         onOpenChange: (open) => Message.RequestedTooltip({ open }),
         ariaLabel: "Bold",
@@ -51,7 +51,7 @@ describe("Tooltip", () => {
       const s = yield* HtmlScene.make(Harness, {})
       s.expect(trigger).toHaveAttribute("aria-describedby", "tip")
         .expect(bubble).toHaveAttribute("role", "tooltip")
-        .expect(bubble).toHaveText("Bold")
+        .expect(bubble).toHaveText("Make the text bold")
     }).pipe(Effect.scoped, Effect.runSync))
 
   it("a hover opens it and leaving closes it, once each", () =>
