@@ -21,6 +21,7 @@
 @import "./components/Menu.css";
 @import "./components/Menubar.css";
 @import "./components/Meter.css";
+@import "./components/NavigationMenu.css";
 @import "./components/NumberInput.css";
 @import "./components/OtpInput.css";
 @import "./components/Pagination.css";

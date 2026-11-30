@@ -63,6 +63,16 @@ export {
   parseNumber,
   stepValue
 } from "./components/NumberInput.ts"
+export {
+  NavigationMenu,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuLinkRef,
+  navigationMenuPanelId,
+  NavigationMenuProps,
+  NavigationMenuTopLinkRef,
+  NavigationMenuTriggerRef
+} from "./components/NavigationMenu.ts"
 export { normalizeCode, OtpInput, type OtpInputPattern, type OtpInputProps } from "./components/OtpInput.ts"
 export { Pagination, type PaginationProps, paginationRange } from "./components/Pagination.ts"
 export { PasswordInput, type PasswordInputProps } from "./components/PasswordInput.ts"
