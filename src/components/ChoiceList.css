@@ -1,0 +1,20 @@
+.ui-choice-list { display: grid; gap: 10px; margin: 0; padding: 0; border: 0; min-inline-size: 0; font: 400 var(--ui-text)/1.4 var(--ui-font); color: var(--ui-text-color); }
+.ui-choice-list-legend { padding: 0; margin: 0; font-weight: 500; }
+.ui-choice-list-options { display: grid; gap: 8px; }
+.ui-choice-list-option { position: relative; display: grid; grid-template-columns: auto 1fr; align-items: start; gap: 10px; padding: 12px 14px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-bg); cursor: pointer; user-select: none; transition: background var(--ui-duration) var(--ui-ease), border-color var(--ui-duration) var(--ui-ease); }
+.ui-choice-list-option:hover { background: var(--ui-hover); }
+.ui-choice-list-option.is-checked { border-color: var(--ui-primary); }
+.ui-choice-list-option.is-disabled { cursor: not-allowed; opacity: 0.5; }
+.ui-choice-list-option.is-disabled:hover { background: var(--ui-bg); }
+.ui-choice-list-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.ui-choice-list-indicator { flex: none; width: 16px; height: 16px; margin-top: 2px; display: grid; place-items: center; border: 1px solid var(--ui-border-strong); border-radius: 50%; background: var(--ui-bg); transition: background var(--ui-duration) var(--ui-ease), border-color var(--ui-duration) var(--ui-ease); }
+.ui-choice-list-indicator.is-square { border-radius: var(--ui-radius-sm); }
+.ui-choice-list-indicator.is-square::after { content: ""; width: 4px; height: 8px; margin-top: -2px; border: solid var(--ui-primary-text); border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0; }
+.ui-choice-list-input:checked ~ .ui-choice-list-indicator { background: var(--ui-primary); border-color: var(--ui-primary); }
+.ui-choice-list-input:checked ~ .ui-choice-list-indicator.is-square::after { opacity: 1; }
+.ui-choice-list-option:has(.ui-choice-list-input:focus-visible) { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-choice-list-text { display: grid; gap: 2px; }
+.ui-choice-list-label { font-weight: 500; }
+.ui-choice-list-description { font-size: var(--ui-text-sm); color: var(--ui-muted); }
+.ui-choice-list-indicator:not(.is-square)::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ui-primary-text); opacity: 0; }
+.ui-choice-list-input:checked ~ .ui-choice-list-indicator:not(.is-square)::after { opacity: 1; }

@@ -4,3 +4,4 @@ section { display: grid; gap: 14px; padding-bottom: 28px; border-bottom: 1px sol
 h2 { margin: 0; font: 560 22px/1.1 var(--ui-font-display); }
 .demo-stack { display: grid; gap: 14px; justify-items: start; }
 .demo-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.demo-note { margin: 0; font-size: var(--ui-text-sm); color: var(--ui-muted); }
