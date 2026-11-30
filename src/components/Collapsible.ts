@@ -37,7 +37,6 @@ export const Collapsible = <Msg, C extends View.Children<Msg>>(
       h.summary
         .class("ui-collapsible-summary")
         .attr("aria-disabled", disabled ? "true" : undefined)
-        .attr("tabindex", disabled ? "-1" : undefined)
         // A disabled summary cancels the click that would toggle it, from the pointer and the keyboard.
         .on("click", () => undefined, { preventDefault: disabled ? "always" : undefined })
         .children(

@@ -31,7 +31,7 @@ describe("Collapsible in a browser", () => {
     await close()
   })
 
-  it("opens its content to Tab, and a disabled one says so, sends nothing and is skipped", async () => {
+  it("opens its content to Tab; a disabled one stays focusable, says so and does not open", async () => {
     const { page, errors, close } = await open()
     await summary(page, "Show advanced settings").focus()
     await press(page, "Tab")
@@ -39,8 +39,13 @@ describe("Collapsible in a browser", () => {
     await expectFocus(page, "switch", "Debug")
     await press(page, "Tab")
     await expectFocus(page, "switch", /^Sync/)
+    // The disabled one is still reachable, so people can find it; Enter does nothing.
     await press(page, "Tab")
+    await expectFocus(page, "DisclosureTriangle", "Gift options are not available on this plan")
+    await press(page, "Enter")
     await settle(page)
+    expect(await expanded(page, "Gift options are not available on this plan")).toBe(false)
+    await press(page, "Tab")
     await expectFocus(page, "button", "Reset to defaults")
     expect((await ax(page, "DisclosureTriangle", "Gift options are not available on this plan"))[0]!.props.disabled).toBe(true)
     await summary(page, "Gift options").click()
