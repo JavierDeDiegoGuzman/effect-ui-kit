@@ -1,7 +1,24 @@
 export { Alert, type AlertProps } from "./components/Alert.ts"
+export { Badge, type BadgeProps, type BadgeTone } from "./components/Badge.ts"
 export { Button, type ButtonProps, type ButtonSize, type ButtonType, type ButtonVariant } from "./components/Button.ts"
 export { ChoiceList, type ChoiceListOption, type ChoiceListProps } from "./components/ChoiceList.ts"
+export {
+  SegmentedControl,
+  type SegmentedControlOption,
+  type SegmentedControlProps
+} from "./components/SegmentedControl.ts"
 export { Switch, type SwitchProps } from "./components/Switch.ts"
+export {
+  panelId,
+  TabPanel,
+  type TabPanelProps,
+  tabId,
+  Tabs,
+  TabsEvents,
+  TabsItem,
+  TabsProps,
+  TabsTab
+} from "./components/Tabs.ts"
 export {
   TextArea,
   type TextAreaProps,

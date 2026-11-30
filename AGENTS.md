@@ -6,7 +6,7 @@ Typed UI components for [Effect UI](https://github.com/Effect-TS/ui) (`@effect/u
 
 - `pnpm check`: types (`tsc --noEmit`). Must pass with no errors.
 - `pnpm test`: tests (`vitest run`). Must pass.
-- `scripts/shot.sh <dir>`: screenshots of the demo page, light and dark. Look at both PNGs.
+- `scripts/shot.sh <dir> [port]`: screenshots of the demo page, light and dark (`SHOT_HEIGHT` sets the height, default 3400). Look at both PNGs.
 - `pnpm demo`: the demo page in a dev server.
 
 ## How a component is built
@@ -21,6 +21,26 @@ Copy the Switch: `src/components/Switch.ts`, `Switch.css`, `Switch.test.ts`, `Sw
 6. **Register it** (unless your task says the lead registers it). Add `@import "./components/Name.css";` to `src/styles.css` and the export to `src/index.ts`.
 7. **Test it** in `Name.test.ts` with `HtmlScene` and `HtmlLocator` from `@effect/ui/html/testing`, through a small harness component, like `Switch.test.ts`. Find elements by role and accessible name. Test what a user does (click, type) and what the app receives.
 8. **Demo it** in `Name.demo.ts`: export `title` and `Demo` (an `Html.component` with its own model). The demo page loads every `*.demo.ts` on its own. Show every variant and state.
+
+## Components that move focus
+
+A view helper can't move focus. When a component has to (roving focus in Tabs, Menu, Listbox; focus into and out of a Dialog, Popover, Combobox), copy `src/components/Tabs.ts` and `Tabs.test.ts`:
+
+1. **An `Html.component` with `props`, `message` and `events`.** The parent still owns the value: it comes in `props` (`value`, `open`), and the component emits a request (`Picked({ value })`, `RequestedOpen`, `RequestedClose`) that the parent's `onEmit` maps to its own message. The Model holds only what the parent would never store (a typeahead buffer, the highlighted row). Set `restore: false`.
+2. **Export the Schemas** as `NameProps`, `NameMessage`, `NameEvents`, and the item Schema (`TabsItem`). Props are a `Schema.Struct`, with `Schema.optional(...)` for optional ones.
+3. **Focus with refs.** Declare `export const NameThing = Html.ref("Name.thing", "button")`, attach with `.ref(NameThing.at(key))`, and in `update` run `HtmlCommand.focus(NameThing.at(key), () => Component.noop)`.
+4. **Keys on the focused element**, with `.on("keydown", ({ key }) => handled(key) ? Message.PressedKey({ key }) : undefined, { preventDefault: true })`, so only the keys you handle are cancelled.
+5. **Parts the parent fills stay view helpers** next to the component (`TabPanel` returns the builder; the parent adds `.children(...)`). Shared ids come from exported functions (`tabId`, `panelId`).
+6. **Called from a parent** as `Tabs(h, { key, props: {...}, onEmit: { Picked: ({ value }) => Message.PickedSettingsTab({ value }) } })`. A key is needed when the parent renders two of the same component.
+7. **Layers come native first**: `<dialog>` with `.modal(open)` for modals, the `popover` attribute with `.popover("manual", open)` for a controlled popup, `popovertarget` and CSS anchor positioning to place it. Report Escape and an outside press as `RequestedClose`; the parent decides.
+8. **Test the component itself** with `HtmlScene.make(Name, props)`: `.emitted(NameEvents.X(...))` acknowledges each event, and `.resolve(HtmlCommand.Focus, { found: true })` settles each focus. Refs don't compare by value, so assert the focus target with `.check(({ pending }) => ...)` on `pending[i].command.args.ref.key`, as `Tabs.test.ts` does.
+
+## Testing notes
+
+- `toHaveText` compares trimmed text.
+- An interaction that sends no message (a click on a pending button, an ignored key) must be followed by `.expectIgnored()`.
+- Locators beyond roles: `Locator.text`, `Locator.attr("id", "x")` from `@effect/ui/testing`. Attributes: `.toHaveAttribute(name, value)`.
+- Break the feature on purpose once and see the test fail before you trust it.
 
 ## Effect UI notes
 

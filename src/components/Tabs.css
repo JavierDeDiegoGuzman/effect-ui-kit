@@ -1,0 +1,11 @@
+.ui-tabs { display: inline-flex; gap: 4px; border-bottom: 1px solid var(--ui-border); font: 400 var(--ui-text)/1.4 var(--ui-font); }
+.ui-tabs.is-full { display: flex; width: 100%; }
+.ui-tabs-tab { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 36px; padding: 0 12px; margin-bottom: -1px; border: 0; border-bottom: 2px solid transparent; background: transparent; color: var(--ui-muted); font: inherit; font-weight: 500; white-space: nowrap; cursor: pointer; transition: color var(--ui-duration) var(--ui-ease), border-color var(--ui-duration) var(--ui-ease); }
+.ui-tabs.is-full .ui-tabs-tab { flex: 1 1 0; }
+.ui-tabs.is-sm .ui-tabs-tab { height: 30px; padding: 0 10px; font-size: var(--ui-text-sm); }
+.ui-tabs-tab:hover:enabled { color: var(--ui-text-color); }
+.ui-tabs-tab.is-selected { color: var(--ui-text-color); border-bottom-color: var(--ui-primary); }
+.ui-tabs-tab:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: -2px; border-radius: var(--ui-radius-sm); }
+.ui-tabs-tab:disabled { cursor: not-allowed; opacity: 0.5; }
+.ui-tabs-panel { padding: 14px 0; color: var(--ui-text-color); font: 400 var(--ui-text)/1.5 var(--ui-font); }
+.ui-tabs-panel:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; border-radius: var(--ui-radius-sm); }

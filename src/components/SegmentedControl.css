@@ -1,7 +1,7 @@
 .ui-segmented { display: inline-block; margin: 0; padding: 0; border: 0; min-width: 0; font: 400 var(--ui-text)/1.4 var(--ui-font); color: var(--ui-text-color); vertical-align: middle; }
 .ui-segmented.is-full { display: block; width: 100%; }
 .ui-segmented-legend { display: block; margin: 0 0 6px; padding: 0; font-size: var(--ui-text-sm); font-weight: 500; color: var(--ui-muted); }
-.ui-segmented-track { display: inline-flex; align-items: stretch; gap: 2px; padding: 3px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-subtle); }
+.ui-segmented-track { box-sizing: border-box; display: inline-flex; align-items: stretch; gap: 2px; padding: 3px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-subtle); }
 .ui-segmented.is-full .ui-segmented-track { display: flex; width: 100%; }
 .ui-segmented-option { position: relative; display: inline-flex; flex: none; min-width: 0; }
 .ui-segmented.is-full .ui-segmented-option { flex: 1 1 0; }
@@ -9,7 +9,7 @@
 .ui-segmented-label { display: inline-flex; flex: 1; align-items: center; justify-content: center; height: 36px; padding: 0 16px; border-radius: var(--ui-radius-sm); color: var(--ui-muted); white-space: nowrap; cursor: pointer; user-select: none; transition: background var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease); }
 .ui-segmented.is-sm .ui-segmented-label { height: 30px; padding: 0 12px; font-size: var(--ui-text-sm); }
 .ui-segmented-option:not(.is-disabled):hover .ui-segmented-label { color: var(--ui-text-color); }
-.ui-segmented-option.is-checked .ui-segmented-label { background: var(--ui-surface); color: var(--ui-text-color); font-weight: 500; box-shadow: var(--ui-shadow); }
+.ui-segmented-option.is-checked .ui-segmented-label { background: var(--ui-bg); color: var(--ui-text-color); font-weight: 500; box-shadow: var(--ui-shadow), 0 0 0 1px var(--ui-border-strong); }
 .ui-segmented-option:has(.ui-segmented-input:focus-visible) { outline: 2px solid var(--ui-ring); outline-offset: 2px; border-radius: var(--ui-radius-sm); }
 .ui-segmented-option.is-disabled .ui-segmented-label { opacity: 0.5; cursor: not-allowed; }
 .ui-segmented.is-disabled .ui-segmented-track { opacity: 0.5; }

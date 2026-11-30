@@ -1,7 +1,10 @@
 @import "./tokens.css";
 @import "./base.css";
 @import "./components/Alert.css";
+@import "./components/Badge.css";
 @import "./components/Button.css";
 @import "./components/ChoiceList.css";
+@import "./components/SegmentedControl.css";
 @import "./components/Switch.css";
+@import "./components/Tabs.css";
 @import "./components/TextField.css";
