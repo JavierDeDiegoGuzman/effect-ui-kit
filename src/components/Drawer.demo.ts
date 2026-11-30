@@ -120,7 +120,7 @@ export const Demo = Html.component({
         onClose: Message.RequestedCloseMenu(),
         children: [
           h.nav.attr("aria-label", "Sections").children(
-            h.ul.class("ui-drawer-menu").children(
+            h.ul.class("demo-drawer-menu").children(
               ...[
                 ["Overview", "#overview"],
                 ["Components", "#components"],
@@ -128,7 +128,7 @@ export const Demo = Html.component({
                 ["Tokens", "#tokens"],
                 ["Changelog", "#changelog"]
               ].map(([label, href]) =>
-                h.li.children(h.a.class("ui-drawer-link").attr("href", href).children(label))
+                h.li.children(h.a.class("demo-drawer-link").attr("href", href).children(label))
               )
             )
           )

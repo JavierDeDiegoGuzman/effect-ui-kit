@@ -22,10 +22,6 @@
 .ui-drawer-body { display: grid; align-content: start; gap: 14px; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .ui-drawer-body:empty, .ui-drawer-footer:empty { display: none; }
 .ui-drawer-footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; flex: none; }
-.ui-drawer-link { display: block; padding: 8px 10px; border-radius: var(--ui-radius-sm); color: var(--ui-text-color); font-size: var(--ui-text); text-decoration: none; }
-.ui-drawer-link:hover { background: var(--ui-hover); }
-.ui-drawer-link:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
-.ui-drawer-menu { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 @media (max-width: 480px) { .ui-drawer-footer > * { flex: 1 1 auto; } }
 @media (prefers-reduced-motion: no-preference) {
   .ui-drawer[open]::backdrop { animation: ui-drawer-fade var(--ui-duration) var(--ui-ease); }
