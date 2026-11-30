@@ -1,0 +1,13 @@
+.ui-tooltip-root { display: inline-block; }
+.ui-tooltip-trigger { anchor-name: var(--ui-anchor); }
+.ui-tooltip { position-anchor: var(--ui-anchor); position: fixed; inset: auto; margin: 6px; box-sizing: border-box; width: max-content; max-width: min(240px, calc(100vw - 16px)); padding: 4px 8px; border-radius: var(--ui-radius-sm); background: var(--ui-primary); color: var(--ui-primary-text); font: 400 var(--ui-text-sm)/1.4 var(--ui-font); text-align: left; overflow-wrap: break-word; pointer-events: none; position-try-fallbacks: flip-block, flip-inline; transition: opacity var(--ui-duration) var(--ui-ease) 400ms; }
+@starting-style {
+  .ui-tooltip:popover-open { opacity: 0; }
+}
+.ui-tooltip-top { position-area: top; }
+.ui-tooltip-bottom { position-area: bottom; }
+.ui-tooltip-left { position-area: left; }
+.ui-tooltip-right { position-area: right; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-tooltip { transition: none; }
+}
