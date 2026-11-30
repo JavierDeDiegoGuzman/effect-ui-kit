@@ -13,12 +13,10 @@ const Rejection = Schema.Struct({
 })
 
 const Message = UiSchema.TaggedEnum({
-  ChoseImages: { files: Schema.Array(Schema.instanceOf(File)) },
-  RejectedImages: { rejected: Schema.Array(Rejection) },
+  ChoseImages: { files: Schema.Array(Schema.instanceOf(File)), rejected: Schema.Array(Rejection) },
   DraggedImages: { dragging: Schema.Boolean },
   RemovedImage: { index: Schema.Number },
-  ChosePdf: { files: Schema.Array(Schema.instanceOf(File)) },
-  RejectedPdf: { rejected: Schema.Array(Rejection) },
+  ChosePdf: { files: Schema.Array(Schema.instanceOf(File)), rejected: Schema.Array(Rejection) },
   DraggedPdf: { dragging: Schema.Boolean },
   ChoseArchive: { files: Schema.Array(Schema.instanceOf(File)) },
   DraggedArchive: { dragging: Schema.Boolean },
@@ -65,21 +63,18 @@ export const Demo = Html.component({
   }),
   update: ($, message) =>
     Message.match(message, {
-      ChoseImages: ({ files }) =>
+      ChoseImages: ({ files, rejected }) =>
         $.evolve({
           images: (images) =>
             [...images, ...files.map((file) => ({ name: file.name, size: file.size }))].slice(0, MaxImages),
-          rejectedImages: []
+          rejectedImages: rejected
         }),
-      RejectedImages: ({ rejected }) => $.evolve({ rejectedImages: rejected }),
       DraggedImages: ({ dragging }) => $.evolve({ draggingImages: dragging }),
       RemovedImage: ({ index }) => $.evolve({ images: (images) => images.filter((_, at) => at !== index) }),
-      ChosePdf: ({ files }) =>
-        $.evolve({
-          pdf: files[0] === undefined ? null : { name: files[0].name, size: files[0].size },
-          rejectedPdf: []
-        }),
-      RejectedPdf: ({ rejected }) => $.evolve({ rejectedPdf: rejected }),
+      ChosePdf: ({ files, rejected }) =>
+        files[0] === undefined
+          ? $.evolve({ rejectedPdf: rejected })
+          : $.evolve({ pdf: { name: files[0].name, size: files[0].size }, rejectedPdf: rejected }),
       DraggedPdf: ({ dragging }) => $.evolve({ draggingPdf: dragging }),
       ChoseArchive: ({ files }) =>
         $.evolve({
@@ -101,8 +96,7 @@ export const Demo = Html.component({
         currentCount: model.images.length,
         dragging: model.draggingImages,
         onDraggingChange: (dragging) => Message.DraggedImages({ dragging }),
-        onFiles: (files) => Message.ChoseImages({ files }),
-        onReject: (rejected) => Message.RejectedImages({ rejected }),
+        onFiles: (files, rejected) => Message.ChoseImages({ files, rejected }),
         description: "PNG, JPG or GIF, up to 2 MB each.",
         buttonLabel: "Choose images",
         hint: "or drop them here"
@@ -130,8 +124,7 @@ export const Demo = Html.component({
         accept: ".pdf",
         dragging: model.draggingPdf,
         onDraggingChange: (dragging) => Message.DraggedPdf({ dragging }),
-        onFiles: (files) => Message.ChosePdf({ files }),
-        onReject: (rejected) => Message.RejectedPdf({ rejected }),
+        onFiles: (files, rejected) => Message.ChosePdf({ files, rejected }),
         description: "One PDF file.",
         buttonLabel: "Choose a PDF",
         hint: "or drop it here"

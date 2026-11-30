@@ -7,16 +7,13 @@
  * onto the zone is extra, on top of the picker.
  *
  * Controlled: the app owns the files it holds and the drag state. `onFiles`
- * returns the message with the accepted files, `onReject` the message with
- * the rejected ones, and `onDraggingChange` the message for a drag entering
- * or leaving the zone. The input itself holds no files: `.value("")` makes
+ * returns one message with the accepted files and the rejected ones with
+ * their reasons (either list may be empty), and `onDraggingChange` the
+ * message for a drag entering or leaving the zone. The input itself holds no files: `.value("")` makes
  * the browser report each choice once, so the same file can be chosen again.
  *
  * `checkFiles` is the validation both the picker and a drop use, exported so
- * an app can run the same rules on files it gets from somewhere else. When a
- * pick or a drop holds accepted and rejected files together, only `onFiles`
- * is sent: one event reports one message. Check the accepted files again with
- * `checkFiles` when the app needs the reasons of the ones left out.
+ * an app can run the same rules on files it gets from somewhere else.
  */
 import type { Html } from "@effect/ui/html"
 import { fieldControlAttributes } from "./Field.ts"
@@ -115,8 +112,8 @@ export interface FileInputProps<Msg> {
   readonly id: string
   /** The zone's text. It names the input; the button below it opens the picker. */
   readonly label: string
-  /** The message to send with the accepted files. */
-  readonly onFiles: (files: ReadonlyArray<File>) => Msg
+  /** The message to send with the accepted files and the rejected ones (with their reasons). */
+  readonly onFiles: (files: ReadonlyArray<File>, rejected: ReadonlyArray<FileRejection>) => Msg
   /** Comma-separated MIME types, wildcards and extensions, as the native `accept`. */
   readonly accept?: string | undefined
   /** Takes more than one file. Without it, the first file is accepted. */
@@ -127,8 +124,6 @@ export interface FileInputProps<Msg> {
   readonly maxSize?: number | undefined
   /** The files the app already holds, counted against `maxFiles`. */
   readonly currentCount?: number | undefined
-  /** The message to send with the rejected files and their reasons. */
-  readonly onReject?: ((rejected: ReadonlyArray<FileRejection>) => Msg) | undefined
   /** One line under the zone, linked with `aria-describedby`. */
   readonly description?: string | undefined
   /** Shown in `--ui-danger`, linked with `aria-describedby`, and marks the input invalid. */
@@ -168,8 +163,7 @@ export const FileInput = <Msg>(h: Html.H<Msg>, props: FileInputProps<Msg>) => {
       current: props.currentCount,
       multiple: props.multiple
     })
-    if (accepted.length > 0) return props.onFiles(accepted)
-    return rejected.length > 0 ? props.onReject?.(rejected) : undefined
+    return accepted.length > 0 || rejected.length > 0 ? props.onFiles(accepted, rejected) : undefined
   }
   const disabled = props.disabled === true
   const zone = h.div

@@ -12,8 +12,7 @@ const Rejection = Schema.Struct({
 })
 
 const Message = UiSchema.TaggedEnum({
-  ChoseFiles: { files: Schema.Array(Schema.instanceOf(File)) },
-  RejectedFiles: { rejected: Schema.Array(Rejection) },
+  ChoseFiles: { files: Schema.Array(Schema.instanceOf(File)), rejected: Schema.Array(Rejection) },
   Dragged: { dragging: Schema.Boolean }
 })
 
@@ -29,12 +28,11 @@ const Harness = Html.component({
   init: () => ({ names: [], rejected: [], dragging: false }),
   update: ($, message) =>
     Message.match(message, {
-      ChoseFiles: ({ files }) =>
+      ChoseFiles: ({ files, rejected }) =>
         $.evolve({
           names: (names) => [...names, ...files.map((file) => file.name)],
-          rejected: []
+          rejected
         }),
-      RejectedFiles: ({ rejected }) => $.evolve({ rejected }),
       Dragged: ({ dragging }) => $.evolve({ dragging })
     }),
   view: (h, model) =>
@@ -49,8 +47,7 @@ const Harness = Html.component({
         currentCount: model.names.length,
         dragging: model.dragging,
         onDraggingChange: (dragging) => Message.Dragged({ dragging }),
-        onFiles: (files) => Message.ChoseFiles({ files }),
-        onReject: (rejected) => Message.RejectedFiles({ rejected }),
+        onFiles: (files, rejected) => Message.ChoseFiles({ files, rejected }),
         description: "PNG or JPG, up to 2 MB.",
         buttonLabel: "Choose photos"
       }),
@@ -160,6 +157,13 @@ describe("FileInput", () => {
       const s = yield* HtmlScene.make(Harness, {})
       s.change(input, { files: [file("notes.txt", "text/plain")] })
         .expect(HtmlLocator.role("status")).toHaveText("none | notes.txt:type | idle")
+    }).pipe(Effect.scoped, Effect.runSync))
+
+  it("reports a mixed pick in one message: the accepted files and the rejected ones with reasons", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(Harness, {})
+      s.change(input, { files: [file("a.png", "image/png"), file("notes.txt", "text/plain")] })
+        .expect(HtmlLocator.role("status")).toHaveText("a.png | notes.txt:type | idle")
     }).pipe(Effect.scoped, Effect.runSync))
 
   it("reports a rejected size and a full list", () =>

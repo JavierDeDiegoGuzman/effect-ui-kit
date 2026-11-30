@@ -24,6 +24,7 @@ export {
 } from "./components/Combobox.ts"
 export { AlertDialog, Dialog, dialogDescriptionId, type DialogProps, dialogTitleId } from "./components/Dialog.ts"
 export { Drawer, type DrawerProps } from "./components/Drawer.ts"
+export { checkFiles, FileInput, type FileInputProps, type FileRejection } from "./components/FileInput.ts"
 export { Field, fieldControlAttributes, type FieldProps, Label, type LabelProps } from "./components/Field.ts"
 export { HoverCard, type HoverCardPlacement, type HoverCardProps } from "./components/HoverCard.ts"
 export { Menu, MenuEvents, MenuItem, MenuItemRef, MenuProps, MenuTrigger } from "./components/Menu.ts"
