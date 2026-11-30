@@ -31,6 +31,7 @@ export { Popover, type PopoverPlacement, type PopoverProps, popoverTitleId } fro
 export { Progress, type ProgressProps } from "./components/Progress.ts"
 export { RadioGroup, type RadioGroupOption, type RadioGroupProps } from "./components/RadioGroup.ts"
 export { Select, type SelectGroup, type SelectOption, type SelectProps, type SelectSize } from "./components/Select.ts"
+export { ScrollArea, type ScrollAreaProps } from "./components/ScrollArea.ts"
 export {
   SegmentedControl,
   type SegmentedControlOption,
