@@ -10,6 +10,7 @@ export {
   type SegmentedControlOption,
   type SegmentedControlProps
 } from "./components/SegmentedControl.ts"
+export { Separator, type SeparatorOrientation, type SeparatorProps } from "./components/Separator.ts"
 export { Switch, type SwitchProps } from "./components/Switch.ts"
 export {
   panelId,
