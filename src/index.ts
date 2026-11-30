@@ -38,6 +38,15 @@ export {
   ComboboxProps,
   normalizeText
 } from "./components/Combobox.ts"
+export {
+  DateInput,
+  DateInputControl,
+  DateInputControlEvents,
+  type DateInputProps,
+  DateInputSegmentRef,
+  daysInMonth,
+  isLeapYear
+} from "./components/DateInput.ts"
 export { AlertDialog, Dialog, dialogDescriptionId, type DialogProps, dialogTitleId } from "./components/Dialog.ts"
 export { Drawer, type DrawerProps } from "./components/Drawer.ts"
 export { checkFiles, FileInput, type FileInputProps, type FileRejection } from "./components/FileInput.ts"
@@ -112,6 +121,13 @@ export {
   ToastProps,
   WaitBeforeDismissal
 } from "./components/Toast.ts"
+export {
+  TimeInput,
+  TimeInputControl,
+  TimeInputControlEvents,
+  type TimeInputProps,
+  TimeInputSegmentRef
+} from "./components/TimeInput.ts"
 export { Timeline, TimelineEvent, TimelineEventRef, TimelineProps } from "./components/Timeline.ts"
 export { TokenInput, TokenInputEvents, TokenInputProps, TokenInputSuggestion } from "./components/TokenInput.ts"
 export { Toggle, type ToggleProps, type ToggleSize } from "./components/Toggle.ts"

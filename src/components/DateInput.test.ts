@@ -143,9 +143,10 @@ describe("DateInput", () => {
         .keydown(spin("Day"), "2")
         .keydown(spin("Day"), "5")
         .resolve(HtmlCommand.Focus, { found: true })
-        .keydown(spin("Year"), "2").emitted(DateInputControlEvents.Changed({ value: "0002-12-25" }))
-        .keydown(spin("Year"), "0").emitted(DateInputControlEvents.Changed({ value: "0020-12-25" }))
-        .keydown(spin("Year"), "2").emitted(DateInputControlEvents.Changed({ value: "0202-12-25" }))
+        // A year still being typed reports nothing; the fourth digit makes the date.
+        .keydown(spin("Year"), "2")
+        .keydown(spin("Year"), "0")
+        .keydown(spin("Year"), "2")
         .keydown(spin("Year"), "6").emitted(DateInputControlEvents.Changed({ value: "2026-12-25" }))
     }).pipe(Effect.scoped, Effect.runSync))
 
@@ -204,9 +205,9 @@ describe("DateInput", () => {
   it("moves the day back when the year leaves February 29 behind", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(DateInputControl, { ...birthday, value: "2028-02-29" })
-      s.keydown(spin("Year"), "2").emitted(DateInputControlEvents.Changed({ value: "" }))
-        .keydown(spin("Year"), "0").emitted(DateInputControlEvents.Changed({ value: "0020-02-29" }))
-        .keydown(spin("Year"), "2").emitted(DateInputControlEvents.Changed({ value: "" }))
+      s.keydown(spin("Year"), "2")
+        .keydown(spin("Year"), "0")
+        .keydown(spin("Year"), "2")
         .keydown(spin("Year"), "7")
         .emitted(DateInputControlEvents.Changed({ value: "2027-02-28" }))
         .expect(spin("Day")).toHaveAttribute("aria-valuenow", "28")

@@ -555,7 +555,9 @@ export const DateInputControl = Html.component({
         const today = parseDate($.props.today ?? localToday())
         const pressed = pressDate(state, part, key, today, locale)
         if (pressed === undefined) return $.model
-        const value = dateValue(pressed.state)
+        // A year still being typed (fewer than 4 digits) isn't a date yet: report nothing until it is.
+        const typingYear = splitTyped(pressed.state.typed).part === "year"
+        const value = typingYear ? state.held : dateValue(pressed.state)
         const next = value === state.held
           ? pressed.state
           : { ...pressed.state, held: value, from: $.props.value }
