@@ -5,6 +5,7 @@ export { ChoiceList, type ChoiceListOption, type ChoiceListProps } from "./compo
 export { Dialog, dialogDescriptionId, type DialogProps, dialogTitleId } from "./components/Dialog.ts"
 export { Menu, MenuEvents, MenuItem, MenuItemRef, MenuProps, MenuTrigger } from "./components/Menu.ts"
 export { Popover, type PopoverPlacement, type PopoverProps, popoverTitleId } from "./components/Popover.ts"
+export { RadioGroup, type RadioGroupOption, type RadioGroupProps } from "./components/RadioGroup.ts"
 export {
   SegmentedControl,
   type SegmentedControlOption,
