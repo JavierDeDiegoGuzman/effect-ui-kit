@@ -1,4 +1,12 @@
 export { Alert, type AlertProps } from "./components/Alert.ts"
+export {
+  Avatar,
+  AvatarGroup,
+  type AvatarGroupProps,
+  type AvatarProps,
+  type AvatarSize,
+  type AvatarStatus
+} from "./components/Avatar.ts"
 export { Badge, type BadgeProps, type BadgeTone } from "./components/Badge.ts"
 export { Button, type ButtonProps, type ButtonSize, type ButtonType, type ButtonVariant } from "./components/Button.ts"
 export { Checkbox, type CheckboxProps } from "./components/Checkbox.ts"
