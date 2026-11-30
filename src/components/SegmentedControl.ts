@@ -28,6 +28,8 @@ export interface SegmentedControlProps<Msg> {
   /** The message to send with the newly selected value. */
   readonly onChange: (value: string) => Msg
   readonly disabled?: boolean | undefined
+  /** A form won't submit until an option is chosen. */
+  readonly required?: boolean | undefined
   readonly size?: "sm" | "md" | undefined
   /** Stretch the segments to fill the container, as tabs do. */
   readonly fullWidth?: boolean | undefined
@@ -50,7 +52,8 @@ export const SegmentedControl = <Msg>(h: Html.H<Msg>, props: SegmentedControlPro
           return h.label.class("ui-segmented-option", checked && "is-checked", option.disabled === true && "is-disabled")
             .children(
               h.input.class("ui-segmented-input").attr("type", "radio").attr("name", props.name)
-                .attr("value", option.value).checked(checked).disabled(disabled)
+                .attr("value", option.value)
+                .attr("required", props.required === true ? "" : undefined).checked(checked).disabled(disabled)
                 .on("change", ({ checked }) => checked ? props.onChange(option.value) : undefined),
               h.span.class("ui-segmented-label").children(option.label)
             )

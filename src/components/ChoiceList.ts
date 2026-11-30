@@ -31,6 +31,8 @@ export interface ChoiceListProps<Msg> {
   readonly multiple?: boolean | undefined
   readonly options: ReadonlyArray<ChoiceListOption>
   readonly disabled?: boolean | undefined
+  /** A form won't submit until an option is chosen (single choice only: on checkboxes it would require every one). */
+  readonly required?: boolean | undefined
   /** Hide the legend visually; it still names the group for screen readers. */
   readonly hideLegend?: boolean | undefined
 }
@@ -58,6 +60,7 @@ export const ChoiceList = <Msg>(h: Html.H<Msg>, props: ChoiceListProps<Msg>) => 
                 .attr("type", multiple ? "checkbox" : "radio")
                 .attr("name", props.name)
                 .attr("value", option.value)
+                .attr("required", props.required === true && !multiple ? "" : undefined)
                 .attr("aria-label", option.label)
                 .attr("aria-describedby", option.description === undefined ? undefined : descriptionId(props.name, option.value))
                 .checked(checked)

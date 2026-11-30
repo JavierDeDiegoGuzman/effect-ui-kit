@@ -17,10 +17,10 @@ TokenInput, DatePicker). The table below is the full set of findings.
 | Accordion, Collapsible | Disabled opacity `0.55` instead of the kit's `0.5` | inconsistency | yes |
 | Carousel, NumberInput, Pagination | Disabled button opacity `0.4` instead of `0.5` | inconsistency | yes |
 | Calendar | Disabled day and month-nav opacity `0.35` instead of `0.5` | inconsistency | yes |
-| Combobox | `required` sets `aria-required` on the visible input, but the hidden `<input name>` that submits the value never gets `required`, so a required combobox never blocks an empty submit | bug | no — needs lead decision |
-| NumberInput | `required` sets native `required` on the visible (unnamed) spinbutton, not on the hidden `<input name>` that submits the value | bug | no — needs lead decision |
-| SegmentedControl, ChoiceList | No `required` prop, while the sibling radio-group components RadioGroup and Rating do | inconsistency | no — feature addition, needs lead decision |
-| Badge, Progress, Meter, SegmentedControl, Dialog | Inline `"sm" \| "md"` (or `"sm" \| "md" \| "lg"`) union, while Button, TextField, Toggle, Select, Rating, Avatar and Drawer export a named `…Size` type | nit | no — taste, would ripple through demos/tests |
+| Combobox | `required` sets `aria-required` on the visible input, but the hidden `<input name>` that submits the value never gets `required`, so a required combobox never blocks an empty submit | bug | yes (lead) — native `required` on the visible field, which is empty while nothing is picked; a hidden input can't be required |
+| NumberInput | `required` sets native `required` on the visible (unnamed) spinbutton, not on the hidden `<input name>` that submits the value | not a bug | no change (lead) — the visible field is empty when the value is null, so its native `required` already blocks an empty submit; a hidden input can't be required anyway |
+| SegmentedControl, ChoiceList | No `required` prop, while the sibling radio-group components RadioGroup and Rating do | inconsistency | yes (lead) — `required` added; ChoiceList applies it to radios only, since a required checkbox means that one box must be checked |
+| Badge, Progress, Meter, SegmentedControl, Dialog | Inline `"sm" \| "md"` (or `"sm" \| "md" \| "lg"`) union, while Button, TextField, Toggle, Select, Rating, Avatar and Drawer export a named `…Size` type | nit | no (lead agrees) — taste; the inline unions are clear |
 
 ## What I verified as correct (no change)
 

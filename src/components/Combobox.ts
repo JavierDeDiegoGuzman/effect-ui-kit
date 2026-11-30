@@ -191,7 +191,7 @@ export const Combobox = Html.component({
           .attr("aria-activedescendant", model.open && active !== null ? comboboxOptionId(props.id, active) : undefined)
           .attr("aria-describedby", describedBy.length === 0 ? undefined : describedBy.join(" "))
           .attr("aria-invalid", props.error === undefined ? undefined : "true")
-          .attr("aria-required", props.required === true ? "true" : undefined)
+          .attr("required", props.required === true ? "" : undefined)
           .attr("placeholder", props.placeholder)
           .value(model.query ?? labelOf(props, props.value))
           .disabled(props.disabled === true)

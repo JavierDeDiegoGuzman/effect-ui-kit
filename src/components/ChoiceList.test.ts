@@ -27,6 +27,7 @@ const Harness = Html.component({
       ChoiceList(h, {
         name: "plan",
         legend: "Plan",
+        required: true,
         value: [model.plan],
         onChange: (value) => Message.PickedPlan({ value }),
         options: [
@@ -39,6 +40,7 @@ const Harness = Html.component({
         name: "topics",
         legend: "Topics",
         multiple: true,
+        required: true,
         value: model.topics,
         onChange: (value, checked) => Message.ToggledTopic({ value, checked }),
         options: [{ value: "news", label: "News" }, { value: "tips", label: "Tips" }]
@@ -72,5 +74,12 @@ describe("ChoiceList", () => {
         .expect(HtmlLocator.role("status")).toHaveText("monthly | news,tips")
         .click(HtmlLocator.role("checkbox", { name: "News" }))
         .expect(HtmlLocator.role("status")).toHaveText("monthly | tips")
+    }).pipe(Effect.scoped, Effect.runSync))
+
+  it("required applies to radios only: checkboxes would each become required", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(Harness, {})
+      s.expect(HtmlLocator.role("radio", { name: "Yearly" })).toHaveAttribute("required", "")
+        .expect(HtmlLocator.role("checkbox", { name: "Tips" })).toHaveAttribute("required", false)
     }).pipe(Effect.scoped, Effect.runSync))
 })

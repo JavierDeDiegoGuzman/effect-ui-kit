@@ -21,6 +21,7 @@ const Harness = Html.component({
       SegmentedControl(h, {
         name: "range",
         legend: "Range",
+        required: true,
         value: model.value,
         options: [
           { value: "day", label: "Day" },
@@ -62,5 +63,12 @@ describe("SegmentedControl", () => {
         .expect(HtmlLocator.role("status")).toHaveText("day")
         .expect(HtmlLocator.role("radio", { name: "Day" })).toBeChecked()
         .expect(HtmlLocator.role("radio", { name: "Month" })).toBeChecked(false)
+    }).pipe(Effect.scoped, Effect.runSync))
+
+  it("required makes every radio required, so a form can't submit without a choice", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(Harness, {})
+      s.expect(HtmlLocator.role("radio", { name: "Day" })).toHaveAttribute("required", "")
+        .expect(HtmlLocator.role("radio", { name: "Week" })).toHaveAttribute("required", "")
     }).pipe(Effect.scoped, Effect.runSync))
 })

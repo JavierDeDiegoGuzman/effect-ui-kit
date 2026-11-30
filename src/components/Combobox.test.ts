@@ -58,4 +58,11 @@ describe("Combobox", () => {
         .blur(input)
         .emitted(ComboboxEvents.Picked({ value: null }))
     }).pipe(Effect.scoped, Effect.runSync))
+
+  it("required is native on the visible field, which is empty while nothing is picked", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(Combobox, { ...props, required: true })
+      s.expect(input).toHaveAttribute("required", "")
+        .expect(input).toHaveValue("")
+    }).pipe(Effect.scoped, Effect.runSync))
 })
