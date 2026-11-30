@@ -1,0 +1,2 @@
+/* A themed area paints its own page colours, so a dark area inside a light page reads as dark. */
+.ui-preferences[data-theme] { background: var(--ui-bg); color: var(--ui-text-color); }

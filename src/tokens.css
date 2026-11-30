@@ -32,8 +32,53 @@
   --ui-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.06);
   --ui-overlay: rgb(0 0 0 / 0.4);
 }
+
+/* A part of the page (or the root) can force a theme with data-theme="light" | "dark"
+   (see Preferences). Without it the system setting wins. */
+[data-theme="light"] {
+  color-scheme: light;
+  --ui-bg: #ffffff;
+  --ui-surface: #ffffff;
+  --ui-subtle: #f5f5f5;
+  --ui-hover: rgb(0 0 0 / 0.04);
+  --ui-text-color: #0a0a0a;
+  --ui-muted: #737373;
+  --ui-border: #e5e5e5;
+  --ui-border-strong: #d4d4d4;
+  --ui-primary: #0a0a0a;
+  --ui-primary-text: #fafafa;
+  --ui-ring: rgb(10 10 10 / 0.35);
+  --ui-danger: #dc2626;
+  --ui-danger-subtle: #fef2f2;
+  --ui-ok: #16a34a;
+  --ui-warn: #ca8a04;
+  --ui-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+  --ui-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.12), 0 2px 6px rgb(0 0 0 / 0.06);
+  --ui-overlay: rgb(0 0 0 / 0.4);
+}
+[data-theme="dark"] {
+  color-scheme: dark;
+    --ui-bg: #0a0a0a;
+    --ui-surface: #171717;
+    --ui-subtle: #1f1f1f;
+    --ui-hover: rgb(255 255 255 / 0.05);
+    --ui-text-color: #fafafa;
+    --ui-muted: #a3a3a3;
+    --ui-border: #262626;
+    --ui-border-strong: #404040;
+    --ui-primary: #fafafa;
+    --ui-primary-text: #0a0a0a;
+    --ui-ring: rgb(250 250 250 / 0.4);
+    --ui-danger: #f87171;
+    --ui-danger-subtle: #2a1414;
+    --ui-ok: #4ade80;
+    --ui-warn: #facc15;
+    --ui-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+    --ui-shadow-lg: 0 12px 32px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+    --ui-overlay: rgb(0 0 0 / 0.6);
+}
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --ui-bg: #0a0a0a;
     --ui-surface: #171717;
     --ui-subtle: #1f1f1f;
@@ -54,3 +99,9 @@
     --ui-overlay: rgb(0 0 0 / 0.6);
   }
 }
+/* Less motion, from the system or from data-motion="reduce". */
+@media (prefers-reduced-motion: reduce) {
+  :root { --ui-duration: 0ms; }
+}
+[data-motion="reduce"] { --ui-duration: 0ms; }
+[data-motion="reduce"] *, [data-motion="reduce"] *::before, [data-motion="reduce"] *::after { animation-duration: 0ms !important; transition-duration: 0ms !important; }

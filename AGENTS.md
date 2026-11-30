@@ -24,6 +24,10 @@ Copy the Switch: `src/components/Switch.ts`, `Switch.css`, `Switch.test.ts`, `Sw
 8. **Test it in a browser** in `Name.browser.ts`, like `Tabs.browser.ts`: `useDemo("Name")` opens `demo/?only=Name`. Check the keyboard (Tab, arrows, Enter, Space, Escape where they apply) and where focus ends (`expectFocus(page, role, name)`), roles, names, descriptions and states in Chromium's accessibility tree (`ax(page, role, name)` returns `name`, `description` and `props`), and that a click changes what is shown. Call `settle(page)` after each key or click.
 9. **Demo it** in `Name.demo.ts`: export `title` and `Demo` (an `Html.component` with its own model). The demo page loads every `*.demo.ts` on its own. Show every variant and state.
 
+## Themes
+
+`src/tokens.css` follows the system's light or dark mode, and `data-theme="light" | "dark"` on any element (the root included) forces one there; `data-motion="reduce"` sets `--ui-duration` to 0 and stops animations. `Preferences` writes these attributes from the app's model. Components only read tokens, so they follow both with no code.
+
 ## Layers and focus
 
 Pick the first pattern that fits. Native first: the browser's own focus handling beats ours.

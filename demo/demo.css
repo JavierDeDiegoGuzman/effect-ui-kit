@@ -9,3 +9,8 @@ h2 { margin: 0; font: 560 22px/1.1 var(--ui-font-display); }
 .demo-drawer-link:hover { background: var(--ui-hover); }
 .demo-drawer-link:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
 .demo-drawer-menu { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.demo-pref-area { display: grid; gap: 14px; padding: 16px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); }
+.demo-pref-files { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: var(--ui-text); }
+.demo-pref-files li { padding: 8px 10px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); }
+[data-view="grid"] .demo-pref-files { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+.demo-stack > .ui-preferences { justify-self: stretch; border-radius: var(--ui-radius-lg); }

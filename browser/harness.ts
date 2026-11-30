@@ -27,11 +27,11 @@ export const useDemo = (name: string) => {
   afterAll(async () => {
     await browser?.close()
   })
-  const open = async (options: { width?: number; colorScheme?: "light" | "dark" } = {}) => {
+  const open = async (options: { width?: number; colorScheme?: "light" | "dark"; reducedMotion?: "reduce" | "no-preference" } = {}) => {
     const context = await browser.newContext({
       viewport: { width: options.width ?? 800, height: 900 },
       colorScheme: options.colorScheme ?? "light",
-      reducedMotion: "reduce"
+      reducedMotion: options.reducedMotion ?? "reduce"
     })
     const page = await context.newPage()
     const errors: Array<string> = []
