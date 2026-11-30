@@ -64,15 +64,13 @@ describe("FileInput in a browser", () => {
     await close()
   })
 
-  it("opens the picker from the keyboard", async () => {
+  // One picker per page: a second one can't open while the first is still pending.
+  it.each(["Space", "Enter"])("opens the picker from the keyboard with %s", async (key) => {
     const { page, close } = await open()
     await images(page).focus()
-    const space = page.waitForEvent("filechooser")
-    await press(page, "Space")
-    await space
-    const enter = page.waitForEvent("filechooser")
-    await press(page, "Enter")
-    await enter
+    const chooser = page.waitForEvent("filechooser")
+    await press(page, key)
+    await chooser
     await close()
   })
 
