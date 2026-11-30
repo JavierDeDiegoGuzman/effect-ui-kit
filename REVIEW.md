@@ -57,3 +57,4 @@ and `OtpInput` put `required` on the real, named form control. The question for
 the lead: should `required` on these two composite controls move onto the hidden
 submit input (so an empty value actually blocks submission), or is form
 validation left to the app for them? The two should at least behave the same.
+| Calendar | Days inside a range looked like its ends (filled) instead of the in-between band | inconsistency | yes (lead) — middle days show the `--ui-subtle` band, the ends stay filled |
