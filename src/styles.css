@@ -22,6 +22,7 @@
 @import "./components/Preferences.css";
 @import "./components/Progress.css";
 @import "./components/RadioGroup.css";
+@import "./components/Rating.css";
 @import "./components/ScrollArea.css";
 @import "./components/SegmentedControl.css";
 @import "./components/Select.css";
