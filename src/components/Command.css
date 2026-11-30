@@ -1,0 +1,17 @@
+.ui-command { box-sizing: border-box; display: grid; width: 100%; overflow: hidden; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); background: var(--ui-surface); color: var(--ui-text-color); font: 400 var(--ui-text)/1.4 var(--ui-font); }
+.ui-command-row { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px; border-bottom: 1px solid var(--ui-border); }
+.ui-command-icon { flex: none; width: 16px; height: 16px; color: var(--ui-muted); }
+.ui-command-input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; color: var(--ui-text-color); font: inherit; }
+.ui-command-input::placeholder { color: var(--ui-muted); }
+.ui-command-input:focus { outline: none; }
+.ui-command-input:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: -2px; border-radius: var(--ui-radius-sm); }
+.ui-command-list { max-height: 320px; overflow: auto; padding: 4px; }
+.ui-command-group { display: grid; }
+.ui-command-group + .ui-command-group { margin-top: 4px; border-top: 1px solid var(--ui-border); }
+.ui-command-group-heading { padding: 8px 10px 4px; color: var(--ui-muted); font-size: var(--ui-text-sm); line-height: 1.4; }
+.ui-command-item { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 10px; border-radius: var(--ui-radius-sm); cursor: pointer; }
+.ui-command-item.is-active { background: var(--ui-hover); }
+.ui-command-item[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+.ui-command-item-label { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ui-command-shortcut { flex: none; color: var(--ui-muted); font-size: var(--ui-text-sm); }
+.ui-command-empty { padding: 8px 14px 12px; color: var(--ui-muted); }
