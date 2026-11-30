@@ -1,0 +1,18 @@
+.ui-autocomplete { display: grid; gap: 6px; width: 100%; font: 400 var(--ui-text)/1.4 var(--ui-font); color: var(--ui-text-color); }
+.ui-autocomplete-label { font-size: var(--ui-text-sm); font-weight: 500; line-height: 1.4; }
+.ui-autocomplete-control { position: relative; display: flex; align-items: center; anchor-name: var(--ui-anchor); }
+.ui-autocomplete-input { box-sizing: border-box; width: 100%; height: 36px; padding: 0 10px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); font: inherit; transition: border-color var(--ui-duration) var(--ui-ease); }
+.ui-autocomplete-input::placeholder { color: var(--ui-muted); }
+.ui-autocomplete-input:hover:enabled { border-color: var(--ui-border-strong); }
+.ui-autocomplete-input:focus { outline: none; border-color: var(--ui-border-strong); }
+.ui-autocomplete-input:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 1px; }
+.ui-autocomplete.is-error .ui-autocomplete-input { border-color: var(--ui-danger); }
+.ui-autocomplete-input:disabled { cursor: not-allowed; opacity: 0.5; }
+.ui-autocomplete-list { position-anchor: var(--ui-anchor); position: fixed; inset: auto; position-area: bottom span-right; position-try-fallbacks: flip-block; margin: 4px 0; box-sizing: border-box; width: anchor-size(width); max-width: calc(100vw - 16px); max-height: min(280px, calc(100dvh - 16px)); overflow: auto; padding: 4px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); box-shadow: var(--ui-shadow-lg); }
+.ui-autocomplete-list:popover-open { display: grid; }
+.ui-autocomplete-suggestion { display: flex; align-items: center; min-height: 32px; padding: 0 10px; border-radius: var(--ui-radius-sm); cursor: pointer; }
+.ui-autocomplete-suggestion.is-active { background: var(--ui-hover); box-shadow: inset 0 0 0 1px var(--ui-border-strong); }
+.ui-autocomplete-match { background: transparent; color: inherit; font-weight: 600; }
+.ui-autocomplete-description, .ui-autocomplete-error { margin: 0; font-size: var(--ui-text-sm); line-height: 1.4; }
+.ui-autocomplete-description { color: var(--ui-muted); }
+.ui-autocomplete-error { color: var(--ui-danger); }
