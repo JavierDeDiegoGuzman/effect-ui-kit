@@ -15,10 +15,10 @@
 @supports (appearance: base-select) {
   .ui-select, .ui-select::picker(select) { appearance: base-select; }
   /* The chevron is ::picker-icon now, so the extra room for the drawn one is gone. */
-  .ui-select { padding-inline: 10px; }
-  .ui-select.is-sm { padding-inline: 8px; }
+  .ui-select { display: flex; align-items: center; gap: 8px; padding-inline: 10px 12px; }
+  .ui-select.is-sm { padding-inline: 8px 10px; }
   .ui-select-control::after { display: none; }
-  .ui-select::picker-icon { content: ""; flex-shrink: 0; width: 6px; height: 6px; margin-inline-start: auto; border-right: 1.5px solid var(--ui-muted); border-bottom: 1.5px solid var(--ui-muted); rotate: 45deg; }
+  .ui-select::picker-icon { content: ""; flex-shrink: 0; width: 6px; height: 6px; margin-inline-start: auto; margin-top: -3px; border-right: 1.5px solid var(--ui-muted); border-bottom: 1.5px solid var(--ui-muted); rotate: 45deg; }
   .ui-select:open::picker-icon { rotate: 225deg; }
   .ui-select::picker(select) { box-sizing: border-box; min-width: anchor-size(width); max-width: calc(100vw - 16px); max-height: min(360px, calc(100dvh - 16px)); overflow: auto; margin-block: 4px; padding: 4px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); box-shadow: var(--ui-shadow-lg); font: 400 var(--ui-text)/1.4 var(--ui-font); position-try-fallbacks: flip-block, flip-inline; }
   .ui-select option { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; border-radius: var(--ui-radius-sm); color: inherit; font: inherit; cursor: pointer; }
