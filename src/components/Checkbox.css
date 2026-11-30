@@ -1,0 +1,19 @@
+.ui-checkbox-field { display: grid; gap: 4px; font: 400 var(--ui-text)/1.4 var(--ui-font); color: var(--ui-text-color); }
+.ui-checkbox { display: flex; align-items: flex-start; gap: 10px; cursor: pointer; user-select: none; }
+.ui-checkbox-field.is-disabled .ui-checkbox { opacity: 0.5; cursor: not-allowed; }
+.ui-checkbox-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.ui-checkbox-box { position: relative; flex: none; box-sizing: border-box; width: 18px; height: 18px; margin-top: 1px; display: grid; place-items: center; border: 1px solid var(--ui-border-strong); border-radius: var(--ui-radius-sm); background: var(--ui-bg); transition: background var(--ui-duration) var(--ui-ease), border-color var(--ui-duration) var(--ui-ease); }
+.ui-checkbox-field:not(.is-disabled) .ui-checkbox:hover .ui-checkbox-box { border-color: var(--ui-muted); }
+.ui-checkbox-box::after { content: ""; width: 4px; height: 8px; margin-top: -2px; border: solid var(--ui-primary-text); border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0; transition: opacity var(--ui-duration) var(--ui-ease); }
+.ui-checkbox-box::before { content: ""; position: absolute; inset: 0; margin: auto; width: 8px; height: 2px; border-radius: var(--ui-radius-full); background: var(--ui-primary-text); opacity: 0; transition: opacity var(--ui-duration) var(--ui-ease); }
+.ui-checkbox-input:checked:not(:indeterminate) ~ .ui-checkbox-box { background: var(--ui-primary); border-color: var(--ui-primary); }
+.ui-checkbox-input:checked:not(:indeterminate) ~ .ui-checkbox-box::after { opacity: 1; }
+.ui-checkbox-input:indeterminate ~ .ui-checkbox-box { background: var(--ui-primary); border-color: var(--ui-primary); }
+.ui-checkbox-input:indeterminate ~ .ui-checkbox-box::before { opacity: 1; }
+.ui-checkbox-input:focus-visible ~ .ui-checkbox-box { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-checkbox-field.is-error .ui-checkbox-box { border-color: var(--ui-danger); }
+.ui-checkbox-text { min-width: 0; overflow-wrap: anywhere; }
+.ui-checkbox-description, .ui-checkbox-error { margin: 0; padding-left: 28px; font-size: var(--ui-text-sm); line-height: 1.4; }
+.ui-checkbox-field.is-label-hidden .ui-checkbox-description, .ui-checkbox-field.is-label-hidden .ui-checkbox-error { padding-left: 0; }
+.ui-checkbox-description { color: var(--ui-muted); }
+.ui-checkbox-error { color: var(--ui-danger); }
