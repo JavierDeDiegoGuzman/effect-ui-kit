@@ -54,7 +54,7 @@
 }
 .ui-carousel-button:hover:enabled { background: var(--ui-hover); }
 .ui-carousel-button:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
-.ui-carousel-button:disabled { cursor: not-allowed; opacity: 0.4; }
+.ui-carousel-button:disabled { cursor: not-allowed; opacity: 0.5; }
 .ui-carousel-icon { width: 16px; height: 16px; }
 .ui-carousel-indicators { display: flex; align-items: center; justify-content: center; gap: 2px; }
 .ui-carousel-indicator {

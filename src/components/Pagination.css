@@ -7,7 +7,7 @@
 .ui-pagination-page { width: 32px; padding: 0; font-variant-numeric: tabular-nums; }
 .ui-pagination-page.is-current { background: var(--ui-primary); color: var(--ui-primary-text); }
 .ui-pagination-step { padding: 0 10px; }
-.ui-pagination-control.is-disabled { opacity: 0.4; cursor: not-allowed; }
+.ui-pagination-control.is-disabled { opacity: 0.5; cursor: not-allowed; }
 .ui-pagination-icon { flex: none; width: 16px; height: 16px; }
 .ui-pagination-label { white-space: nowrap; }
 .ui-pagination-ellipsis { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; color: var(--ui-muted); }

@@ -1,6 +1,6 @@
 .ui-accordion { border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); font: 400 var(--ui-text)/1.4 var(--ui-font); interpolate-size: allow-keywords; overflow: hidden; }
 .ui-accordion-item + .ui-accordion-item { border-top: 1px solid var(--ui-border); }
-.ui-accordion-item.is-disabled { opacity: 0.55; }
+.ui-accordion-item.is-disabled { opacity: 0.5; }
 .ui-accordion-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 10px 14px; box-sizing: border-box; font-weight: 500; list-style: none; cursor: pointer; user-select: none; }
 .ui-accordion-summary::-webkit-details-marker { display: none; }
 .ui-accordion-summary::marker { content: ""; }

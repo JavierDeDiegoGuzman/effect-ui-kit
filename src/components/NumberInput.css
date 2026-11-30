@@ -13,5 +13,5 @@
 .ui-numberinput-button:hover:not(:disabled) { background: var(--ui-hover); color: var(--ui-text-color); }
 .ui-numberinput-button:active:not(:disabled) { background: var(--ui-subtle); }
 .ui-numberinput-button:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: -2px; }
-.ui-numberinput-button:disabled { cursor: not-allowed; opacity: 0.4; }
+.ui-numberinput-button:disabled { cursor: not-allowed; opacity: 0.5; }
 .ui-numberinput-glyph { font-size: 16px; line-height: 1; }

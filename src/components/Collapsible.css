@@ -1,5 +1,5 @@
 .ui-collapsible { border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); font: 400 var(--ui-text)/1.4 var(--ui-font); interpolate-size: allow-keywords; }
-.ui-collapsible.is-disabled { opacity: 0.55; }
+.ui-collapsible.is-disabled { opacity: 0.5; }
 .ui-collapsible-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; border-radius: var(--ui-radius); font-weight: 500; list-style: none; cursor: pointer; user-select: none; }
 .ui-collapsible-summary::-webkit-details-marker { display: none; }
 .ui-collapsible-summary::marker { content: ""; }
