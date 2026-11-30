@@ -29,6 +29,7 @@ export { HoverCard, type HoverCardPlacement, type HoverCardProps } from "./compo
 export { Menu, MenuEvents, MenuItem, MenuItemRef, MenuProps, MenuTrigger } from "./components/Menu.ts"
 export { Meter, type MeterProps } from "./components/Meter.ts"
 export { normalizeCode, OtpInput, type OtpInputPattern, type OtpInputProps } from "./components/OtpInput.ts"
+export { Pagination, type PaginationProps, paginationRange } from "./components/Pagination.ts"
 export { PasswordInput, type PasswordInputProps } from "./components/PasswordInput.ts"
 export { Popover, type PopoverPlacement, type PopoverProps, popoverTitleId } from "./components/Popover.ts"
 export { type PreferenceMotion, Preferences, type PreferencesProps, type PreferenceTheme } from "./components/Preferences.ts"
