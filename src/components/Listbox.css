@@ -1,0 +1,12 @@
+.ui-listbox { display: block; box-sizing: border-box; width: 100%; max-width: 100%; overflow: auto; padding: 4px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); font: 400 var(--ui-text)/1.4 var(--ui-font); scroll-padding: 4px; }
+.ui-listbox-option { display: flex; align-items: flex-start; gap: 8px; min-height: 32px; box-sizing: border-box; padding: 6px 8px; border-radius: var(--ui-radius-sm); cursor: pointer; }
+.ui-listbox-option:hover { background: var(--ui-hover); }
+.ui-listbox-option:focus { background: var(--ui-hover); outline: none; }
+.ui-listbox-option:focus-visible { box-shadow: inset 0 0 0 2px var(--ui-ring); }
+.ui-listbox-option.is-selected .ui-listbox-label { font-weight: 500; }
+.ui-listbox-option.is-disabled { opacity: 0.5; cursor: not-allowed; }
+.ui-listbox-option.is-disabled:hover { background: transparent; }
+.ui-listbox-check { flex: none; width: 14px; height: 20px; line-height: 20px; text-align: center; font-size: var(--ui-text-sm); }
+.ui-listbox-text { display: block; flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.ui-listbox-label { display: block; }
+.ui-listbox-description { display: block; color: var(--ui-muted); font-size: var(--ui-text-sm); font-weight: 400; }
