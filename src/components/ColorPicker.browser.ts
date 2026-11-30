@@ -1,0 +1,133 @@
+import { describe, expect, it } from "vitest"
+import { ax, expectFocus, press, settle, useDemo } from "../../browser/harness.ts"
+
+const open = useDemo("ColorPicker")
+
+const brand = (page: Awaited<ReturnType<typeof open>>["page"]) =>
+  page.getByRole("textbox", { name: "Brand colour" })
+
+describe("ColorPicker in a browser", () => {
+  it("is a named field with hue, alpha and area sliders and a Presets group", async () => {
+    const { page, errors, close } = await open()
+    const areas = await ax(page, "slider", "Saturation and brightness")
+    expect(areas).toHaveLength(3)
+    // Chromium reports the saturation as the slider's value and leaves valuetext empty on a div, so read both.
+    expect(areas[0]!.value).toBe(94)
+    const thumbs = page.getByRole("slider", { name: "Saturation and brightness" })
+    expect(await thumbs.first().getAttribute("aria-valuenow")).toBe("94")
+    expect(await thumbs.first().getAttribute("aria-valuetext")).toBe("Saturation 94%, brightness 91%")
+    expect(await thumbs.nth(2).getAttribute("aria-disabled")).toBe("true")
+    expect(await ax(page, "slider", "Hue")).toHaveLength(3)
+    expect(await ax(page, "slider", "Alpha")).toHaveLength(1)
+    expect(await ax(page, "textbox", "Brand colour")).toHaveLength(1)
+    expect(await ax(page, "radiogroup", "Presets")).toHaveLength(3)
+    expect(await brand(page).inputValue()).toBe("#0ea5e9")
+    await close()
+    expect(errors).toEqual([])
+  })
+
+  it("ArrowRight on the hue changes the value in the field and the status line", async () => {
+    const { page, errors, close } = await open()
+    const before = await brand(page).inputValue()
+    await page.getByRole("slider", { name: "Hue" }).first().focus()
+    await expectFocus(page, "slider", "Hue")
+    await press(page, "ArrowRight")
+    await settle(page)
+    const after = await brand(page).inputValue()
+    expect(after).not.toBe(before)
+    expect(after).toMatch(/^#[0-9a-f]{6}$/)
+    expect(await page.getByRole("status").textContent()).toContain(`Brand ${after}`)
+    expect(errors).toEqual([])
+    await close()
+  })
+
+  it("types any CSS colour and presses Enter", async () => {
+    const { page, errors, close } = await open()
+    await brand(page).fill("#ff0000")
+    await press(page, "Enter")
+    await settle(page)
+    expect(await brand(page).inputValue()).toBe("#ff0000")
+    await brand(page).fill("rgb(0 0 255)")
+    await press(page, "Enter")
+    await settle(page)
+    expect(await brand(page).inputValue()).toBe("#0000ff")
+    await brand(page).fill("rebeccapurple")
+    await press(page, "Enter")
+    await settle(page)
+    expect(await brand(page).inputValue()).toBe("#663399")
+    expect(errors).toEqual([])
+    await close()
+  })
+
+  it("Escape puts the value back, and text that isn't a colour does too", async () => {
+    const { page, errors, close } = await open()
+    await brand(page).fill("not a colour")
+    await press(page, "Enter")
+    await settle(page)
+    expect(await brand(page).inputValue()).toBe("#0ea5e9")
+    await brand(page).fill("#abcdef")
+    await press(page, "Escape")
+    await settle(page)
+    expect(await brand(page).inputValue()).toBe("#0ea5e9")
+    expect(errors).toEqual([])
+    await close()
+  })
+
+  it("clicks a preset swatch and checks it", async () => {
+    const { page, errors, close } = await open()
+    await page.locator('.ui-colorpicker-preset:has([aria-label="#f97316"])').click()
+    await settle(page)
+    expect(await brand(page).inputValue()).toBe("#f97316")
+    expect((await ax(page, "radio", "#f97316"))[0]!.props.checked).toBe("true")
+    expect((await ax(page, "radio", "#0ea5e9"))[0]!.props.checked).toBe("false")
+    expect(errors).toEqual([])
+    await close()
+  })
+
+  it("drags on the area, and the hue survives a trip through grey", async () => {
+    const { page, errors, close } = await open()
+    const area = page.locator(".ui-colorpicker-area").first()
+    const box = (await area.boundingBox())!
+    const hue = page.getByRole("slider", { name: "Hue" }).first()
+    const hueBefore = await hue.inputValue()
+    const before = await brand(page).inputValue()
+    await page.mouse.move(box.x + box.width * 0.85, box.y + box.height * 0.2)
+    await page.mouse.down()
+    await page.mouse.move(box.x + box.width * 0.2, box.y + box.height * 0.85, { steps: 6 })
+    await page.mouse.up()
+    await settle(page)
+    expect(await brand(page).inputValue()).not.toBe(before)
+    expect(await hue.inputValue()).toBe(hueBefore)
+    // Straight to the left edge: saturation 0, so the colour turns grey.
+    await page.mouse.move(box.x, box.y + box.height / 2)
+    await page.mouse.down()
+    await page.mouse.up()
+    await settle(page)
+    const grey = await brand(page).inputValue()
+    expect(grey).toMatch(/^#([0-9a-f]{2})\1\1$/)
+    expect(await hue.inputValue()).toBe(hueBefore)
+    // Out again: the same hue, not red at 0.
+    await page.mouse.move(box.x + box.width * 0.9, box.y + box.height / 2)
+    await page.mouse.down()
+    await page.mouse.up()
+    await settle(page)
+    expect(await brand(page).inputValue()).not.toBe(grey)
+    expect(await hue.inputValue()).toBe(hueBefore)
+    expect(errors).toEqual([])
+    await close()
+  })
+
+  it("leaves the area's thumb and sliders out of reach when disabled", async () => {
+    const { page, errors, close } = await open()
+    await page.getByRole("slider", { name: "Saturation and brightness" }).first().focus()
+    await expectFocus(page, "slider", "Saturation and brightness")
+    const locked = page.getByRole("textbox", { name: "Locked colour" })
+    expect(await locked.isDisabled()).toBe(true)
+    expect(await locked.inputValue()).toBe("#ef4444")
+    // The hue after this picker is the third one, and it is disabled.
+    const hues = page.getByRole("slider", { name: "Hue" })
+    expect(await hues.nth(2).isDisabled()).toBe(true)
+    expect(errors).toEqual([])
+    await close()
+  })
+})
