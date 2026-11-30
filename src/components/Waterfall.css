@@ -1,0 +1,31 @@
+/* Waterfall: a treegrid of spans on a shared time axis. Every colour is a token. */
+.ui-waterfall { display: block; box-sizing: border-box; max-width: 100%; overflow-x: auto; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); }
+.ui-waterfall-table { width: 100%; min-width: 480px; border-collapse: separate; border-spacing: 0; table-layout: fixed; font: 400 var(--ui-text-sm)/1.4 var(--ui-font); }
+.ui-waterfall-th { box-sizing: border-box; height: 46px; padding: 8px 8px 6px; border-bottom: 1px solid var(--ui-border); color: var(--ui-muted); font-weight: 500; text-align: start; vertical-align: top; white-space: nowrap; }
+.ui-waterfall-th:first-child, .ui-waterfall-name { width: 40%; min-width: 160px; }
+.ui-waterfall-timing-head { position: relative; padding: 0; }
+.ui-waterfall-head-label { position: absolute; top: 8px; inset-inline-start: 8px; line-height: 16px; }
+.ui-waterfall-ticks { position: absolute; inset-inline: 0; bottom: 5px; height: 14px; }
+.ui-waterfall-tick { position: absolute; top: 0; color: var(--ui-muted); font-size: 11px; line-height: 14px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.ui-waterfall-tick.is-center { transform: translateX(-50%); }
+.ui-waterfall-tick.is-end { transform: translateX(-100%); }
+.ui-waterfall-row { height: 28px; }
+.ui-waterfall-row:hover { background: var(--ui-hover); }
+.ui-waterfall-row.is-selected { background: var(--ui-subtle); }
+.ui-waterfall-row > td { height: 28px; box-sizing: border-box; padding: 0 8px; border-bottom: 1px solid var(--ui-border); }
+.ui-waterfall-row:last-child > td { border-bottom: 0; }
+.ui-waterfall-row:focus { outline: none; }
+.ui-waterfall-row:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: -2px; }
+.ui-waterfall-name { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ui-waterfall-row.is-selected .ui-waterfall-label { font-weight: 500; }
+.ui-waterfall-chevron { width: 16px; height: 16px; margin-inline-end: 4px; vertical-align: -3px; color: var(--ui-muted); cursor: pointer; transform: rotate(0deg); transition: transform var(--ui-duration) var(--ui-ease); }
+.ui-waterfall-chevron.is-open { transform: rotate(90deg); }
+.ui-waterfall-chevron-spacer { display: inline-block; width: 16px; height: 1px; margin-inline-end: 4px; }
+.ui-waterfall-row > .ui-waterfall-timing { position: relative; padding: 0; }
+.ui-waterfall-grid { position: absolute; inset: 0; pointer-events: none; }
+.ui-waterfall-grid-line { position: absolute; top: 0; bottom: 0; width: 0; border-inline-start: 1px solid var(--ui-border); }
+.ui-waterfall-bar { position: absolute; top: 50%; height: 12px; border-radius: 3px; background: color-mix(in srgb, var(--ui-text-color) 70%, transparent); transform: translateY(-50%); pointer-events: none; }
+.ui-waterfall-bar.is-error { background: var(--ui-danger); }
+.ui-waterfall-duration { position: absolute; top: 50%; margin-inline-start: 6px; color: var(--ui-muted); font-size: var(--ui-text-sm); white-space: nowrap; font-variant-numeric: tabular-nums; pointer-events: none; transform: translateY(-50%); }
+.ui-waterfall-duration.is-before { margin-inline-start: 0; transform: translate(calc(-100% - 6px), -50%); }
+.ui-waterfall-duration.is-inside { margin-inline-start: 0; color: var(--ui-bg); transform: translate(calc(-100% - 6px), -50%); }
