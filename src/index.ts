@@ -185,6 +185,7 @@ export {
   ToolbarMessage,
   ToolbarProps
 } from "./components/Toolbar.ts"
+export { Tree, TreeEvents, type TreeItem, TreeItemRef, TreeItemSchema, TreeProps } from "./components/Tree.ts"
 export { TriggerMenu, TriggerMenuEvents, TriggerMenuProps } from "./components/TriggerMenu.ts"
 export { Tooltip, type TooltipPlacement, type TooltipProps, type TooltipVariant } from "./components/Tooltip.ts"
 export {
