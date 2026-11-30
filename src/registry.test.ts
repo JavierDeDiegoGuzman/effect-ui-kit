@@ -18,6 +18,9 @@ describe("registry", () => {
   it.each(files.filter((f) => f.endsWith(".css")))("%s is imported in styles.css", (file) => {
     expect(styles).toContain(`"./components/${file}"`)
   })
+  it.each(components)("%s's demo is titled with the component's name", (name) => {
+    expect(readFileSync(join(dir, `${name}.demo.ts`), "utf8")).toContain(`export const title = "${name}"`)
+  })
   it.each(components)("%s has a test, a browser test and a demo", (name) => {
     expect(files).toContain(`${name}.test.ts`)
     expect(files).toContain(`${name}.browser.ts`)

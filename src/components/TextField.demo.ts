@@ -10,7 +10,7 @@ const Message = UiSchema.TaggedEnum({
   Submitted: {}
 })
 
-export const title = "Text field"
+export const title = "TextField"
 
 export const Demo = Html.component({
   name: "TextFieldDemo",

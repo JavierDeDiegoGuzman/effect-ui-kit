@@ -11,7 +11,7 @@ const Message = UiSchema.TaggedEnum({
   PickedTheme: { value: Schema.String }
 })
 
-export const title = "Segmented control"
+export const title = "SegmentedControl"
 
 export const Demo = Html.component({
   name: "SegmentedControlDemo",

@@ -12,7 +12,7 @@ const Message = UiSchema.TaggedEnum({
   PickedRegion: { value: Schema.String }
 })
 
-export const title = "Radio group"
+export const title = "RadioGroup"
 
 export const Demo = Html.component({
   name: "RadioGroupDemo",

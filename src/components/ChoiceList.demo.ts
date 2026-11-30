@@ -8,7 +8,7 @@ const Message = UiSchema.TaggedEnum({
   ToggledTopic: { value: Schema.String, checked: Schema.Boolean }
 })
 
-export const title = "Choice list"
+export const title = "ChoiceList"
 
 export const Demo = Html.component({
   name: "ChoiceListDemo",

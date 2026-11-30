@@ -19,7 +19,7 @@ const topics = [
 
 const isEmail = (value: string) => /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)
 
-export const title = "Token Input"
+export const title = "TokenInput"
 
 export const Demo = Html.component({
   name: "TokenInputDemo",

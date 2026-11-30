@@ -14,7 +14,7 @@ const Message = UiSchema.TaggedEnum({
   Submitted: {}
 })
 
-export const title = "Password input"
+export const title = "PasswordInput"
 
 export const Demo = Html.component({
   name: "PasswordInputDemo",
