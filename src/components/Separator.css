@@ -1,0 +1,6 @@
+.ui-separator { box-sizing: border-box; margin: 0; border: 0; }
+.ui-separator-horizontal { width: 100%; height: 0; border-top: 1px solid var(--ui-border); }
+.ui-separator-horizontal.ui-separator-labelled { display: flex; align-items: center; gap: 12px; height: auto; border-top: 0; }
+.ui-separator-labelled::before, .ui-separator-labelled::after { content: ""; flex: 1 1 0; height: 1px; background: var(--ui-border); }
+.ui-separator-label { flex: none; font: 400 var(--ui-text-sm)/1.4 var(--ui-font); color: var(--ui-muted); white-space: nowrap; }
+.ui-separator-vertical { flex: none; align-self: stretch; width: 1px; min-height: 1em; background: var(--ui-border); }
