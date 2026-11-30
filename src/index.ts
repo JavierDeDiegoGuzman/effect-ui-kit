@@ -82,6 +82,18 @@ export { checkFiles, FileInput, type FileInputProps, type FileRejection } from "
 export { Field, fieldControlAttributes, type FieldProps, Label, type LabelProps } from "./components/Field.ts"
 export { HoverCard, type HoverCardPlacement, type HoverCardProps } from "./components/HoverCard.ts"
 export {
+  centeredCrop,
+  clampCrop,
+  CropHandle,
+  CropRect,
+  ImageCropper,
+  ImageCropperEvents,
+  ImageCropperProps,
+  ImageSize,
+  moveCrop,
+  resizeCrop
+} from "./components/ImageCropper.ts"
+export {
   Listbox,
   listboxDescriptionId,
   ListboxEvents,
