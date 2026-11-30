@@ -77,6 +77,7 @@ export {
   ToastProps,
   WaitBeforeDismissal
 } from "./components/Toast.ts"
+export { Timeline, TimelineEvent, TimelineEventRef, TimelineProps } from "./components/Timeline.ts"
 export { Toggle, type ToggleProps, type ToggleSize } from "./components/Toggle.ts"
 export {
   ToggleGroup,
