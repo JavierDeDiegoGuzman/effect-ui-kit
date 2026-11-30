@@ -1,0 +1,18 @@
+.ui-fileinput { position: relative; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; padding: 20px; border: 1px dashed var(--ui-border-strong); border-radius: var(--ui-radius-lg); background: var(--ui-surface); color: var(--ui-text-color); font: 400 var(--ui-text)/1.4 var(--ui-font); text-align: center; transition: border-color var(--ui-duration) var(--ui-ease), background-color var(--ui-duration) var(--ui-ease); }
+.ui-fileinput.is-dragging { border-color: var(--ui-text-color); background: var(--ui-hover); }
+.ui-fileinput.is-error { border-color: var(--ui-danger); }
+.ui-fileinput.is-disabled { opacity: 0.5; }
+.ui-fileinput-icon { flex: none; width: 24px; height: 24px; margin-bottom: 2px; color: var(--ui-muted); }
+.ui-fileinput-label { font-weight: 500; }
+.ui-fileinput-button { margin-top: 6px; }
+/* The input is clipped, not removed: it keeps the focus, so the ring goes on the label it opens. */
+.ui-fileinput:has(.ui-fileinput-input:focus-visible) .ui-fileinput-button { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-fileinput.is-disabled .ui-fileinput-button { cursor: not-allowed; }
+.ui-fileinput.is-disabled .ui-fileinput-button:hover { background: var(--ui-surface); border-color: var(--ui-border); }
+.ui-fileinput-hint, .ui-fileinput-description, .ui-fileinput-error { margin: 0; font-size: var(--ui-text-sm); line-height: 1.4; }
+.ui-fileinput-hint, .ui-fileinput-description { color: var(--ui-muted); }
+.ui-fileinput-error { color: var(--ui-danger); }
+.ui-fileinput-input { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-fileinput { transition: none; }
+}
