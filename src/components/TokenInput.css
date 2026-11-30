@@ -1,0 +1,28 @@
+.ui-tokeninput { display: grid; gap: 6px; width: 100%; font: 400 var(--ui-text)/1.4 var(--ui-font); color: var(--ui-text-color); }
+.ui-tokeninput-label { font-size: var(--ui-text-sm); font-weight: 500; line-height: 1.4; }
+.ui-tokeninput-box { position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; box-sizing: border-box; width: 100%; min-height: 36px; padding: 4px 8px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); anchor-name: var(--ui-anchor); transition: border-color var(--ui-duration) var(--ui-ease); }
+.ui-tokeninput-box:hover { border-color: var(--ui-border-strong); }
+.ui-tokeninput-box:focus-within { border-color: var(--ui-border-strong); outline: 2px solid var(--ui-ring); outline-offset: 1px; }
+.ui-tokeninput.is-error .ui-tokeninput-box { border-color: var(--ui-danger); }
+.ui-tokeninput.is-disabled .ui-tokeninput-box { cursor: not-allowed; opacity: 0.5; }
+.ui-tokeninput.is-disabled .ui-tokeninput-box:hover { border-color: var(--ui-border); }
+.ui-tokeninput-chips { display: contents; margin: 0; padding: 0; list-style: none; }
+.ui-tokeninput-chip { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; height: 24px; padding: 0 3px 0 8px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-full); background: var(--ui-subtle); color: var(--ui-text-color); font-size: var(--ui-text-sm); line-height: 1; }
+.ui-tokeninput-chip-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-tokeninput-chip-remove { display: inline-grid; place-items: center; width: 18px; height: 18px; padding: 0; border: 0; border-radius: var(--ui-radius-full); background: transparent; color: var(--ui-muted); font: 400 14px/1 var(--ui-font); cursor: pointer; }
+.ui-tokeninput-chip-remove:hover:enabled { background: var(--ui-hover); color: var(--ui-text-color); }
+.ui-tokeninput-chip-remove:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 1px; }
+.ui-tokeninput-chip-remove:disabled { cursor: not-allowed; opacity: 0.5; }
+.ui-tokeninput-field { flex: 1 1 8ch; min-width: 8ch; height: 24px; padding: 0 2px; border: 0; background: transparent; color: var(--ui-text-color); font: inherit; }
+.ui-tokeninput-field::placeholder { color: var(--ui-muted); }
+.ui-tokeninput-field:focus { outline: none; }
+.ui-tokeninput-field:disabled { cursor: not-allowed; }
+.ui-tokeninput-list { position-anchor: var(--ui-anchor); position: fixed; inset: auto; position-area: bottom span-right; position-try-fallbacks: flip-block; margin: 4px 0; box-sizing: border-box; width: anchor-size(width); max-width: calc(100vw - 16px); max-height: min(280px, calc(100dvh - 16px)); overflow: auto; padding: 4px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); box-shadow: var(--ui-shadow-lg); }
+.ui-tokeninput-list:popover-open { display: grid; }
+.ui-tokeninput-option { display: flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 10px; border-radius: var(--ui-radius-sm); cursor: pointer; }
+.ui-tokeninput-option.is-active { background: var(--ui-hover); box-shadow: inset 0 0 0 1px var(--ui-border-strong); }
+.ui-tokeninput-option-label { flex: 1; }
+.ui-tokeninput-empty { padding: 8px 10px; color: var(--ui-muted); }
+.ui-tokeninput-description, .ui-tokeninput-error { margin: 0; font-size: var(--ui-text-sm); line-height: 1.4; }
+.ui-tokeninput-description { color: var(--ui-muted); }
+.ui-tokeninput-error { color: var(--ui-danger); }
