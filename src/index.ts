@@ -61,6 +61,14 @@ export {
   ToastProps,
   WaitBeforeDismissal
 } from "./components/Toast.ts"
+export { Toggle, type ToggleProps, type ToggleSize } from "./components/Toggle.ts"
+export {
+  ToggleGroup,
+  ToggleGroupEvents,
+  ToggleGroupItem,
+  ToggleGroupItemRef,
+  ToggleGroupProps
+} from "./components/ToggleGroup.ts"
 export { Tooltip, type TooltipPlacement, type TooltipProps, type TooltipVariant } from "./components/Tooltip.ts"
 export {
   TextArea,
