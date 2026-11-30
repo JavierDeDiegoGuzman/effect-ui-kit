@@ -28,6 +28,7 @@ export { Field, fieldControlAttributes, type FieldProps, Label, type LabelProps 
 export { HoverCard, type HoverCardPlacement, type HoverCardProps } from "./components/HoverCard.ts"
 export { Menu, MenuEvents, MenuItem, MenuItemRef, MenuProps, MenuTrigger } from "./components/Menu.ts"
 export { Meter, type MeterProps } from "./components/Meter.ts"
+export { PasswordInput, type PasswordInputProps } from "./components/PasswordInput.ts"
 export { Popover, type PopoverPlacement, type PopoverProps, popoverTitleId } from "./components/Popover.ts"
 export { Progress, type ProgressProps } from "./components/Progress.ts"
 export { RadioGroup, type RadioGroupOption, type RadioGroupProps } from "./components/RadioGroup.ts"
