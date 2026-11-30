@@ -1,6 +1,6 @@
-# Acus UI
+# Effect UI Kit
 
-Typed UI components for [Effect UI](https://github.com/Effect-TS/ui) (`@effect/ui`), black and white, light and dark. Used by the Acus web app.
+Typed UI components for [Effect UI](https://github.com/Effect-TS/ui) (`@effect/ui`), black and white, light and dark. Made for Acus, usable by any Effect UI app.
 
 ## Commands
 
