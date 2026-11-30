@@ -68,9 +68,9 @@ describe("FileInput in a browser", () => {
   it.each(["Space", "Enter"])("opens the picker from the keyboard with %s", async (key) => {
     const { page, close } = await open()
     await images(page).focus()
-    const chooser = page.waitForEvent("filechooser")
-    await press(page, key)
-    await chooser
+    // Press only once focus is really on the file input, and listen from the same moment.
+    await page.waitForFunction(() => document.activeElement instanceof HTMLInputElement && document.activeElement.type === "file")
+    await Promise.all([page.waitForEvent("filechooser"), press(page, key)])
     await close()
   })
 
