@@ -20,6 +20,7 @@ export { Meter, type MeterProps } from "./components/Meter.ts"
 export { Popover, type PopoverPlacement, type PopoverProps, popoverTitleId } from "./components/Popover.ts"
 export { Progress, type ProgressProps } from "./components/Progress.ts"
 export { RadioGroup, type RadioGroupOption, type RadioGroupProps } from "./components/RadioGroup.ts"
+export { Select, type SelectGroup, type SelectOption, type SelectProps, type SelectSize } from "./components/Select.ts"
 export {
   SegmentedControl,
   type SegmentedControlOption,
