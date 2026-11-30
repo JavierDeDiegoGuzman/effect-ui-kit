@@ -49,11 +49,11 @@ describe("Collapsible", () => {
       assert.strictEqual(s.all(Locator.className("ui-collapsible"))[1]!.props?.open, false)
     }).pipe(Effect.scoped, Effect.runSync))
 
-  it("a disabled summary says it is disabled, leaves the tab order and sends nothing", () =>
+  it("a disabled summary says it is disabled, stays in the tab order and sends nothing", () =>
     Effect.gen(function*() {
       const s = yield* HtmlScene.make(Harness, {})
       s.expect(Locator.attr("aria-disabled", "true")).toHaveCount(1)
-        .expect(Locator.attr("tabindex", "-1")).toHaveCount(1)
+        .expect(Locator.attr("tabindex", "-1")).toHaveCount(0)
         .fire(Locator.text("Gift options"), "toggle", { open: true })
         .expectIgnored()
         .expect(HtmlLocator.role("status")).toHaveText("closed")
