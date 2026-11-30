@@ -27,6 +27,14 @@ export { Drawer, type DrawerProps } from "./components/Drawer.ts"
 export { checkFiles, FileInput, type FileInputProps, type FileRejection } from "./components/FileInput.ts"
 export { Field, fieldControlAttributes, type FieldProps, Label, type LabelProps } from "./components/Field.ts"
 export { HoverCard, type HoverCardPlacement, type HoverCardProps } from "./components/HoverCard.ts"
+export {
+  Listbox,
+  listboxDescriptionId,
+  ListboxEvents,
+  ListboxOption,
+  ListboxOptionRef,
+  ListboxProps
+} from "./components/Listbox.ts"
 export { Menu, MenuEvents, MenuItem, MenuItemRef, MenuProps, MenuTrigger } from "./components/Menu.ts"
 export { Meter, type MeterProps } from "./components/Meter.ts"
 export {
