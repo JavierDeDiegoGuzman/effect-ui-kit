@@ -21,6 +21,7 @@ TokenInput, DatePicker). The table below is the full set of findings.
 | NumberInput | `required` sets native `required` on the visible (unnamed) spinbutton, not on the hidden `<input name>` that submits the value | not a bug | no change (lead) — the visible field is empty when the value is null, so its native `required` already blocks an empty submit; a hidden input can't be required anyway |
 | SegmentedControl, ChoiceList | No `required` prop, while the sibling radio-group components RadioGroup and Rating do | inconsistency | yes (lead) — `required` added; ChoiceList applies it to radios only, since a required checkbox means that one box must be checked |
 | Badge, Progress, Meter, SegmentedControl, Dialog | Inline `"sm" \| "md"` (or `"sm" \| "md" \| "lg"`) union, while Button, TextField, Toggle, Select, Rating, Avatar and Drawer export a named `…Size` type | nit | no (lead agrees) — taste; the inline unions are clear |
+| Calendar | Days inside a range looked like its ends (filled) instead of the in-between band | inconsistency | yes (lead) — middle days show the `--ui-subtle` band, the ends stay filled |
 
 ## What I verified as correct (no change)
 
@@ -57,4 +58,3 @@ and `OtpInput` put `required` on the real, named form control. The question for
 the lead: should `required` on these two composite controls move onto the hidden
 submit input (so an empty value actually blocks submission), or is form
 validation left to the app for them? The two should at least behave the same.
-| Calendar | Days inside a range looked like its ends (filled) instead of the in-between band | inconsistency | yes (lead) — middle days show the `--ui-subtle` band, the ends stay filled |
