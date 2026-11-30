@@ -121,6 +121,7 @@ export {
   ToolbarMessage,
   ToolbarProps
 } from "./components/Toolbar.ts"
+export { TriggerMenu, TriggerMenuEvents, TriggerMenuProps } from "./components/TriggerMenu.ts"
 export { Tooltip, type TooltipPlacement, type TooltipProps, type TooltipVariant } from "./components/Tooltip.ts"
 export {
   TextArea,
