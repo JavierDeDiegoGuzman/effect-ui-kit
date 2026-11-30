@@ -24,18 +24,24 @@ Copy the Switch: `src/components/Switch.ts`, `Switch.css`, `Switch.test.ts`, `Sw
 8. **Test it in a browser** in `Name.browser.ts`, like `Tabs.browser.ts`: `useDemo("Name")` opens `demo/?only=Name`. Check the keyboard (Tab, arrows, Enter, Space, Escape where they apply) and where focus ends (`expectFocus(page, role, name)`), roles, names and states in Chromium's accessibility tree (`ax(page, role, name)`), and that a click changes what is shown. Call `settle(page)` after each key or click.
 9. **Demo it** in `Name.demo.ts`: export `title` and `Demo` (an `Html.component` with its own model). The demo page loads every `*.demo.ts` on its own. Show every variant and state.
 
-## Components that move focus
+## Layers and focus
 
-A view helper can't move focus. When a component has to (roving focus in Tabs, Menu, Listbox; focus into and out of a Dialog, Popover, Combobox), copy `src/components/Tabs.ts` and `Tabs.test.ts`:
+Pick the first pattern that fits. Native first: the browser's own focus handling beats ours.
 
-1. **An `Html.component` with `props`, `message` and `events`.** The parent still owns the value: it comes in `props` (`value`, `open`), and the component emits a request (`Picked({ value })`, `RequestedOpen`, `RequestedClose`) that the parent's `onEmit` maps to its own message. The Model holds only what the parent would never store (a typeahead buffer, the highlighted row). Set `restore: false`.
-2. **Export the Schemas** as `NameProps`, `NameMessage`, `NameEvents`, and the item Schema (`TabsItem`). Props are a `Schema.Struct`, with `Schema.optional(...)` for optional ones.
-3. **Focus with refs.** Declare `export const NameThing = Html.ref("Name.thing", "button")`, attach with `.ref(NameThing.at(key))`, and in `update` run `HtmlCommand.focus(NameThing.at(key), () => Component.noop)`.
-4. **Keys on the focused element**, with `.on("keydown", ({ key }) => handled(key) ? Message.PressedKey({ key }) : undefined, { preventDefault: true })`, so only the keys you handle are cancelled.
-5. **Parts the parent fills stay view helpers** next to the component (`TabPanel` returns the builder; the parent adds `.children(...)`). Shared ids come from exported functions (`tabId`, `panelId`).
-6. **Called from a parent** as `Tabs(h, { key, props: {...}, onEmit: { Picked: ({ value }) => Message.PickedSettingsTab({ value }) } })`. A key is needed when the parent renders two of the same component.
-7. **Layers come native first**: `<dialog>` with `.modal(open)` for modals, the `popover` attribute with `.popover("manual", open)` for a controlled popup, `popovertarget` and CSS anchor positioning to place it. Report Escape and an outside press as `RequestedClose`; the parent decides.
-8. **Test the component itself** with `HtmlScene.make(Name, props)`: `.emitted(NameEvents.X(...))` acknowledges each event, and `.resolve(HtmlCommand.Focus, { found: true })` settles each focus. Refs don't compare by value, so assert the focus target with `.check(({ pending }) => ...)` on `pending[i].command.args.ref.key`, as `Tabs.test.ts` does.
+**A. A native layer: still a view helper.** The browser does the focus work, so no state is needed.
+- **Modal** (Dialog, Alert Dialog, Drawer): copy `Dialog.ts`. A `<dialog>` with `.modal(open)`: top layer, backdrop, inert page, Tab kept inside, focus to the first control on open and back to the trigger on close. `cancel` (Escape, backdrop click with `closedby="any"`) and `close` while `open` is still true send `onClose`; the app decides. Put the × last in the DOM so opening focuses the first field.
+- **Anchored** (Popover, Hover Card, Select's list, Combobox's list, Menu's list): copy `Popover.ts`. The panel has `.popover("auto", open)` and `.on("toggle", ({ open }) => open === props.open ? undefined : props.onOpenChange(open))`; the trigger has `popovertarget`. The browser opens and closes on click, Enter and Space, light-dismisses on Escape and outside clicks, sets `aria-expanded`, puts the panel next in Tab order and returns focus to the trigger. Place it with CSS anchor positioning: `style({ "--ui-anchor": `--${id}` })` on a wrapper, `anchor-name: var(--ui-anchor)` on the trigger, `position-anchor: var(--ui-anchor)`, `position-area` and `position-try-fallbacks: flip-block, flip-inline` on the panel.
+- Body content comes in a `children: C` prop with `C extends View.Children<Msg>` (see `DialogProps`).
+
+**B. Roving focus: an `Html.component`.** When arrow keys must move focus between items (Tabs, Menu items, Listbox options, Toolbar, Radio-like custom widgets), copy `Tabs.ts`:
+1. `Html.component` with `props`, `message`, `events`, `restore: false`. The parent owns the value: it comes in `props`, and the component emits a request (`Picked({ value })`, `RequestedClose`). The Model holds only what the parent never stores (typeahead buffer, highlighted item).
+2. Export `NameProps`, `NameMessage`, `NameEvents` Schemas and the item Schema. Props are a `Schema.Struct` with `Schema.optional(...)`. Items are data in props, never markup.
+3. Refs: `export const NameItem = Html.ref("Name.item", "button")`, `.ref(NameItem.at(key))`, and in `update` `HtmlCommand.focus(NameItem.at(key), () => Component.noop)`.
+4. Keys on the focused element: `.on("keydown", ({ key }) => handled(key) ? Message.PressedKey({ key }) : undefined, { preventDefault: true })`.
+5. Parts the parent fills stay view helpers next to it (`TabPanel`); shared ids come from exported functions (`tabId`, `panelId`).
+6. A parent calls it as `Tabs(h, { key, props: {...}, onEmit: { Picked: ({ value }) => Message.PickedSettingsTab({ value }) } })`.
+7. Scene tests run the component itself: `HtmlScene.make(Name, props)`, `.emitted(NameEvents.X(...))` for each event, `.resolve(HtmlCommand.Focus, { found: true })` for each focus. Refs don't compare by value: check the target with `.check(({ pending }) => ...)` on `pending[i].command.args.ref.key`, as `Tabs.test.ts` does.
+- An `Html.component` with both `props` and `slots` doesn't type-check (TS2589, "excessively deep"). Take content as data in props, or keep the markup in a view helper.
 
 ## Testing notes
 

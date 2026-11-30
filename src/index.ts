@@ -3,6 +3,7 @@ export { Badge, type BadgeProps, type BadgeTone } from "./components/Badge.ts"
 export { Button, type ButtonProps, type ButtonSize, type ButtonType, type ButtonVariant } from "./components/Button.ts"
 export { ChoiceList, type ChoiceListOption, type ChoiceListProps } from "./components/ChoiceList.ts"
 export { Dialog, dialogDescriptionId, type DialogProps, dialogTitleId } from "./components/Dialog.ts"
+export { Popover, type PopoverPlacement, type PopoverProps, popoverTitleId } from "./components/Popover.ts"
 export {
   SegmentedControl,
   type SegmentedControlOption,
