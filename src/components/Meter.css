@@ -1,0 +1,13 @@
+.ui-meter { display: flex; flex-direction: column; gap: 6px; width: 100%; font: 400 var(--ui-text-sm)/1.4 var(--ui-font); color: var(--ui-text-color); }
+.ui-meter-header { display: flex; align-items: baseline; gap: 12px; }
+.ui-meter-label { min-width: 0; font-weight: 500; }
+.ui-meter-value { flex: none; margin-left: auto; color: var(--ui-muted); font-variant-numeric: tabular-nums; }
+.ui-meter-track { position: relative; box-sizing: border-box; width: 100%; height: 6px; overflow: hidden; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-full); background: var(--ui-subtle); }
+.ui-meter.is-sm .ui-meter-track { height: 4px; }
+.ui-meter-fill { height: 100%; border-radius: var(--ui-radius-full); transition: width var(--ui-duration) var(--ui-ease); }
+.ui-meter-fill.is-optimum { background: var(--ui-primary); }
+.ui-meter-fill.is-warn { background: var(--ui-warn); }
+.ui-meter-fill.is-danger { background: var(--ui-danger); }
+@media (prefers-reduced-motion: reduce) {
+  .ui-meter-fill { transition: none; }
+}
