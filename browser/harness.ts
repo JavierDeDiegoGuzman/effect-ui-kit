@@ -69,7 +69,7 @@ export const focused = async (page: Page): Promise<{ role: string; name: string 
 export const ax = async (page: Page, role: string, name?: string | RegExp) => {
   const cdp = await page.context().newCDPSession(page)
   const { nodes } = await cdp.send("Accessibility.getFullAXTree") as {
-    nodes: Array<{ ignored: boolean; role?: { value: string }; name?: { value: string }; properties?: Array<{ name: string; value: { value: unknown } }> }>
+    nodes: Array<{ ignored: boolean; role?: { value: string }; name?: { value: string }; description?: { value: string }; properties?: Array<{ name: string; value: { value: unknown } }> }>
   }
   await cdp.detach()
   return nodes
@@ -77,6 +77,8 @@ export const ax = async (page: Page, role: string, name?: string | RegExp) => {
     .filter((n) => name === undefined || (typeof name === "string" ? n.name?.value === name : name.test(n.name?.value ?? "")))
     .map((n) => ({
       name: n.name?.value ?? "",
+      /** The accessible description (from `aria-describedby`). */
+      description: n.description?.value ?? "",
       props: Object.fromEntries((n.properties ?? []).map((p) => [p.name, p.value.value]))
     }))
 }
