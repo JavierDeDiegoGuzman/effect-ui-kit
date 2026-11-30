@@ -37,6 +37,7 @@ export {
   ListboxProps
 } from "./components/Listbox.ts"
 export { Menu, MenuEvents, MenuItem, MenuItemRef, MenuProps, MenuTrigger } from "./components/Menu.ts"
+export { Menubar, MenubarEvents, MenubarMenu, MenubarProps } from "./components/Menubar.ts"
 export { Meter, type MeterProps } from "./components/Meter.ts"
 export {
   commitValue,

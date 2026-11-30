@@ -1,6 +1,6 @@
 /**
  * Screenshots of one demo, light and dark, at 800px and 390px:
- *   node browser/shoot.ts <Name> <out-dir> ["button name to click first"]
+ *   node browser/shoot.ts <Name> <out-dir> ["name of a button, menu item, tab or link to click first"]
  * Writes <Name>-light.png, <Name>-dark.png, <Name>-light-390.png, <Name>-dark-390.png.
  */
 import { mkdirSync, readdirSync } from "node:fs"
@@ -24,7 +24,10 @@ for (const colorScheme of ["light", "dark"] as const) {
     const page = await context.newPage()
     await page.goto(`http://127.0.0.1:${address.port}/?only=${name}`)
     await page.locator(`[data-demo="${name}"]`).waitFor()
-    if (click !== undefined) await page.getByRole("button", { name: click }).first().click()
+    if (click !== undefined) {
+      const byRole = (role: "button" | "menuitem" | "tab" | "link") => page.getByRole(role, { name: click })
+      await byRole("button").or(byRole("menuitem")).or(byRole("tab")).or(byRole("link")).first().click()
+    }
     await page.waitForTimeout(250)
     const file = join(out, `${name}-${colorScheme}${width === 390 ? "-390" : ""}.png`)
     await page.screenshot({ path: file, fullPage: click === undefined })
