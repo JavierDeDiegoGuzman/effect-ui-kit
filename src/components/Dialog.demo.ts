@@ -2,7 +2,7 @@ import { UiSchema } from "@effect/ui"
 import { Html } from "@effect/ui/html"
 import { Schema } from "effect"
 import { Button } from "./Button.ts"
-import { Dialog } from "./Dialog.ts"
+import { AlertDialog, Dialog } from "./Dialog.ts"
 import { TextField } from "./TextField.ts"
 
 const Message = UiSchema.TaggedEnum({
@@ -64,10 +64,9 @@ export const Demo = Html.component({
           Button(h, { label: "Save", variant: "primary", onClick: Message.ClickedSaveName() })
         ]
       }),
-      Dialog(h, {
+      AlertDialog(h, {
         id: "demo-delete",
         open: model.deleting,
-        alert: true,
         size: "sm",
         title: `Delete ${model.name}?`,
         description: "You can't undo this.",

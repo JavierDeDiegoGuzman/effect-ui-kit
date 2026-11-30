@@ -83,3 +83,13 @@ export const Dialog = <Msg, C extends View.Children<Msg> = [], F extends View.Ch
           )
     )
 }
+
+/**
+ * Alert Dialog: a Dialog for a decision the user must make, such as confirming
+ * a deletion. It is an `alertdialog`, has no × and doesn't close on a backdrop
+ * click; Escape still asks to close. Same props as Dialog, without `alert`.
+ */
+export const AlertDialog = <Msg, C extends View.Children<Msg> = [], F extends View.Children<Msg> = []>(
+  h: Html.H<Msg>,
+  props: Omit<DialogProps<Msg, C, F>, "alert" | "closeLabel">
+) => Dialog(h, { ...props, alert: true })
