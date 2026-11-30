@@ -1,0 +1,5 @@
+.ui-toggle-group { display: inline-flex; gap: 2px; max-width: 100%; padding: 2px; border: 1px solid var(--ui-border); border-radius: calc(var(--ui-radius) + 2px); background: transparent; }
+.ui-toggle-group.is-vertical { flex-direction: column; align-items: stretch; }
+.ui-toggle-group .ui-toggle-group-item { padding: 0 12px; border-radius: var(--ui-radius-sm); }
+.ui-toggle-group.is-sm .ui-toggle-group-item { height: 30px; padding: 0 12px; font-size: var(--ui-text-sm); }
+.ui-toggle-group .ui-toggle-group-item:focus-visible { outline-offset: -2px; }

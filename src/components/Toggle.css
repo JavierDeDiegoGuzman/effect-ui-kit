@@ -1,0 +1,13 @@
+.ui-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 36px; padding: 0 16px; border: 1px solid transparent; border-radius: var(--ui-radius); font-family: var(--ui-font); font-size: var(--ui-text); font-weight: 500; line-height: 1; color: var(--ui-muted); background: transparent; cursor: pointer; user-select: none; transition: background-color var(--ui-duration) var(--ui-ease), border-color var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease), opacity var(--ui-duration) var(--ui-ease); }
+.ui-toggle:hover:not(:disabled) { background: var(--ui-hover); color: var(--ui-text-color); }
+.ui-toggle.is-pressed { background: var(--ui-subtle); border-color: var(--ui-border-strong); color: var(--ui-text-color); }
+.ui-toggle.is-pressed:hover:not(:disabled) { background: var(--ui-subtle); }
+.ui-toggle:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-toggle:disabled { cursor: not-allowed; opacity: 0.5; }
+.ui-toggle-sm { height: 30px; padding: 0 12px; font-size: var(--ui-text-sm); }
+.ui-toggle-icon { display: inline-flex; flex: none; width: 16px; height: 16px; }
+.ui-toggle-icon > svg { width: 100%; height: 100%; }
+.ui-toggle-label { white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-toggle { transition: none; }
+}
