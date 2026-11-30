@@ -6,6 +6,7 @@ Typed UI components for [Effect UI](https://github.com/Effect-TS/ui) (`@effect/u
 
 - `pnpm check`: types (`tsc --noEmit`). Must pass with no errors.
 - `pnpm test`: tests (`vitest run`). Must pass.
+- `pnpm test:browser`: the real-browser suite (headless Chromium, Playwright). Must pass.
 - `scripts/shot.sh <dir> [port]`: screenshots of the demo page, light and dark (`SHOT_HEIGHT` sets the height, default 3400). Look at both PNGs.
 - `pnpm demo`: the demo page in a dev server.
 
@@ -20,7 +21,8 @@ Copy the Switch: `src/components/Switch.ts`, `Switch.css`, `Switch.test.ts`, `Sw
 5. **CSS.** Class names start with `ui-` and the component name: `.ui-switch`, `.ui-switch-track`. States are classes `is-...` or native pseudo-classes (`:checked`, `:disabled`, `:focus-visible`). Use only the tokens in `src/tokens.css` (`var(--ui-...)`), never fixed colours. Every focusable part shows a `:focus-visible` ring with `--ui-ring`.
 6. **Register it** (unless your task says the lead registers it). Add `@import "./components/Name.css";` to `src/styles.css` and the export to `src/index.ts`.
 7. **Test it** in `Name.test.ts` with `HtmlScene` and `HtmlLocator` from `@effect/ui/html/testing`, through a small harness component, like `Switch.test.ts`. Find elements by role and accessible name. Test what a user does (click, type) and what the app receives.
-8. **Demo it** in `Name.demo.ts`: export `title` and `Demo` (an `Html.component` with its own model). The demo page loads every `*.demo.ts` on its own. Show every variant and state.
+8. **Test it in a browser** in `Name.browser.ts`, like `Tabs.browser.ts`: `useDemo("Name")` opens `demo/?only=Name`. Check the keyboard (Tab, arrows, Enter, Space, Escape where they apply) and where focus ends (`expectFocus(page, role, name)`), roles, names and states in Chromium's accessibility tree (`ax(page, role, name)`), and that a click changes what is shown. Call `settle(page)` after each key or click.
+9. **Demo it** in `Name.demo.ts`: export `title` and `Demo` (an `Html.component` with its own model). The demo page loads every `*.demo.ts` on its own. Show every variant and state.
 
 ## Components that move focus
 
