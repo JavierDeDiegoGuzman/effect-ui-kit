@@ -1,0 +1,16 @@
+.ui-imagecropper { display: grid; gap: 8px; width: 100%; font: 400 var(--ui-text)/1.4 var(--ui-font); color: var(--ui-text-color); }
+.ui-imagecropper-frame { position: relative; overflow: hidden; width: 100%; border-radius: var(--ui-radius-sm); background: var(--ui-subtle); touch-action: none; user-select: none; }
+.ui-imagecropper-image { display: block; width: 100%; height: auto; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+.ui-imagecropper-box { position: absolute; box-sizing: border-box; border: 1px solid var(--ui-bg); box-shadow: 0 0 0 1px var(--ui-text-color), 0 0 0 9999px var(--ui-overlay); cursor: move; touch-action: none; }
+.ui-imagecropper-box:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-imagecropper-grid { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to right, color-mix(in srgb, var(--ui-bg) 50%, transparent) 1px, transparent 1px), linear-gradient(to bottom, color-mix(in srgb, var(--ui-bg) 50%, transparent) 1px, transparent 1px); background-size: 33.3333% 33.3333%; }
+.ui-imagecropper-handle { position: absolute; z-index: 1; box-sizing: border-box; width: 12px; height: 12px; border: 1px solid var(--ui-text-color); border-radius: 2px; background: var(--ui-bg); touch-action: none; }
+.ui-imagecropper-handle:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-imagecropper-handle.is-n { top: 0; left: 50%; transform: translate(-50%, -50%); cursor: ns-resize; }
+.ui-imagecropper-handle.is-s { bottom: 0; left: 50%; transform: translate(-50%, 50%); cursor: ns-resize; }
+.ui-imagecropper-handle.is-e { top: 50%; right: 0; transform: translate(50%, -50%); cursor: ew-resize; }
+.ui-imagecropper-handle.is-w { top: 50%; left: 0; transform: translate(-50%, -50%); cursor: ew-resize; }
+.ui-imagecropper-handle.is-ne { top: 0; right: 0; transform: translate(50%, -50%); cursor: nesw-resize; }
+.ui-imagecropper-handle.is-nw { top: 0; left: 0; transform: translate(-50%, -50%); cursor: nwse-resize; }
+.ui-imagecropper-handle.is-se { bottom: 0; right: 0; transform: translate(50%, 50%); cursor: nwse-resize; }
+.ui-imagecropper-handle.is-sw { bottom: 0; left: 0; transform: translate(-50%, 50%); cursor: nesw-resize; }
