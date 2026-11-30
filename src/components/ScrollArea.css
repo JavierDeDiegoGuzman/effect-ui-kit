@@ -1,0 +1,11 @@
+.ui-scroll-area { max-width: 100%; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ui-border-strong) transparent; }
+.ui-scroll-area-vertical { overflow-y: auto; overflow-x: hidden; }
+.ui-scroll-area-horizontal { overflow-x: auto; overflow-y: hidden; }
+.ui-scroll-area-both { overflow: auto; }
+.ui-scroll-area:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-scroll-area::-webkit-scrollbar { width: 10px; height: 10px; }
+.ui-scroll-area::-webkit-scrollbar-track { background: transparent; }
+.ui-scroll-area::-webkit-scrollbar-thumb { background: var(--ui-border-strong); border-radius: var(--ui-radius-full); }
+.ui-scroll-area::-webkit-scrollbar-thumb:hover { background: var(--ui-muted); }
+.ui-scroll-area::-webkit-scrollbar-corner { background: transparent; }
+.ui-scroll-area-content { padding: 12px; }
