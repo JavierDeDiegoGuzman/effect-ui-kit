@@ -41,6 +41,8 @@ Pick the first pattern that fits. Native first: the browser's own focus handling
 5. Parts the parent fills stay view helpers next to it (`TabPanel`); shared ids come from exported functions (`tabId`, `panelId`).
 6. A parent calls it as `Tabs(h, { key, props: {...}, onEmit: { Picked: ({ value }) => Message.PickedSettingsTab({ value }) } })`.
 7. Scene tests run the component itself: `HtmlScene.make(Name, props)`, `.emitted(NameEvents.X(...))` for each event, `.resolve(HtmlCommand.Focus, { found: true })` for each focus. Refs don't compare by value: check the target with `.check(({ pending }) => ...)` on `pending[i].command.args.ref.key`, as `Tabs.test.ts` does.
+**C. A popup with roving focus** (Select, Combobox, Autocomplete, Command, Menubar, Navigation Menu, Trigger Menu): copy `Menu.ts`. Pattern B plus the anchored layer of A. The component owns `open` and the active item in its Model (`popover("auto", model.open)`, `toggle` → `ToggledList`), opens and focuses an item on trigger keys (ArrowDown/ArrowUp/Enter/Space), closes and refocuses the trigger after a pick or Escape, closes without moving focus on `focusout` with `within: false` (Tab away). Items are `<button tabindex="-1">` with the item role; disabled items use `aria-disabled` so they stay focusable. The app owns the picked value and gets `Picked({ value })`.
+
 - An `Html.component` with both `props` and `slots` doesn't type-check (TS2589, "excessively deep"). Take content as data in props, or keep the markup in a view helper.
 
 ## Testing notes
