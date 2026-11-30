@@ -1,5 +1,6 @@
 export { Alert, type AlertProps } from "./components/Alert.ts"
 export { Accordion, type AccordionItem, type AccordionProps } from "./components/Accordion.ts"
+export { Autocomplete, AutocompleteEvents, AutocompleteProps } from "./components/Autocomplete.ts"
 export {
   Avatar,
   AvatarGroup,
