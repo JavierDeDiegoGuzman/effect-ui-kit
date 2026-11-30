@@ -1,0 +1,52 @@
+/* Tokens: neutral black and white, light and dark. Every component reads only these. */
+:root {
+  color-scheme: light dark;
+  --ui-font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ui-font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --ui-font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ui-text-sm: 13px;
+  --ui-text: 14px;
+  --ui-radius-sm: 6px;
+  --ui-radius: 10px;
+  --ui-radius-lg: 14px;
+  --ui-radius-full: 999px;
+  --ui-ease: cubic-bezier(0.2, 0, 0, 1);
+  --ui-duration: 160ms;
+
+  --ui-bg: #ffffff;
+  --ui-surface: #ffffff;
+  --ui-subtle: #f5f5f5;
+  --ui-hover: rgb(0 0 0 / 0.04);
+  --ui-text-color: #0a0a0a;
+  --ui-muted: #737373;
+  --ui-border: #e5e5e5;
+  --ui-border-strong: #d4d4d4;
+  --ui-primary: #0a0a0a;
+  --ui-primary-text: #fafafa;
+  --ui-ring: rgb(10 10 10 / 0.35);
+  --ui-danger: #dc2626;
+  --ui-danger-subtle: #fef2f2;
+  --ui-ok: #16a34a;
+  --ui-warn: #ca8a04;
+  --ui-shadow: 0 1px 2px rgb(0 0 0 / 0.06);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ui-bg: #0a0a0a;
+    --ui-surface: #171717;
+    --ui-subtle: #1f1f1f;
+    --ui-hover: rgb(255 255 255 / 0.05);
+    --ui-text-color: #fafafa;
+    --ui-muted: #a3a3a3;
+    --ui-border: #262626;
+    --ui-border-strong: #404040;
+    --ui-primary: #fafafa;
+    --ui-primary-text: #0a0a0a;
+    --ui-ring: rgb(250 250 250 / 0.4);
+    --ui-danger: #f87171;
+    --ui-danger-subtle: #2a1414;
+    --ui-ok: #4ade80;
+    --ui-warn: #facc15;
+    --ui-shadow: 0 1px 2px rgb(0 0 0 / 0.5);
+  }
+}

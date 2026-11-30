@@ -1,0 +1,35 @@
+/**
+ * Switch: turns a setting on or off as soon as it changes.
+ *
+ * Built on a native checkbox with `role="switch"`, so Space, focus, form
+ * reset and screen readers work with no script. The label wraps the input,
+ * so clicking the text toggles it too. Controlled: `checked` comes from the
+ * model and `onChange` returns the message to send.
+ */
+import type { Html } from "@effect/ui/html"
+
+export interface SwitchProps<Msg> {
+  /** What the setting is. Stays the same when on and off. */
+  readonly label: string
+  readonly checked: boolean
+  /** The message to send with the new value. */
+  readonly onChange: (checked: boolean) => Msg
+  readonly disabled?: boolean | undefined
+  /** One line under the label. */
+  readonly description?: string | undefined
+  /** Hide the label visually; it still names the switch for screen readers. */
+  readonly hideLabel?: boolean | undefined
+}
+
+export const Switch = <Msg>(h: Html.H<Msg>, props: SwitchProps<Msg>) =>
+  h.label.class("ui-switch", props.disabled === true && "is-disabled").children(
+    h.input.class("ui-switch-input").attr("type", "checkbox").attr("role", "switch")
+      .checked(props.checked)
+      .disabled(props.disabled === true)
+      .on("change", ({ checked }) => props.onChange(checked)),
+    h.span.class("ui-switch-track").attr("aria-hidden", "true").children(h.span.class("ui-switch-thumb")),
+    h.span.class("ui-switch-text", props.hideLabel === true && "ui-visually-hidden").children(
+      h.span.class("ui-switch-label").children(props.label),
+      props.description !== undefined && h.span.class("ui-switch-description").children(props.description)
+    )
+  )
