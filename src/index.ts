@@ -86,6 +86,15 @@ export {
   ToggleGroupItemRef,
   ToggleGroupProps
 } from "./components/ToggleGroup.ts"
+export {
+  Toolbar,
+  ToolbarEvents,
+  type ToolbarIcon,
+  ToolbarItem,
+  ToolbarItemRef,
+  ToolbarMessage,
+  ToolbarProps
+} from "./components/Toolbar.ts"
 export { Tooltip, type TooltipPlacement, type TooltipProps, type TooltipVariant } from "./components/Tooltip.ts"
 export {
   TextArea,
