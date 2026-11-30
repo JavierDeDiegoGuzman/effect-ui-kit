@@ -29,6 +29,15 @@ export { Field, fieldControlAttributes, type FieldProps, Label, type LabelProps 
 export { HoverCard, type HoverCardPlacement, type HoverCardProps } from "./components/HoverCard.ts"
 export { Menu, MenuEvents, MenuItem, MenuItemRef, MenuProps, MenuTrigger } from "./components/Menu.ts"
 export { Meter, type MeterProps } from "./components/Meter.ts"
+export {
+  commitValue,
+  NumberInput,
+  NumberInputControl,
+  NumberInputControlEvents,
+  type NumberInputProps,
+  parseNumber,
+  stepValue
+} from "./components/NumberInput.ts"
 export { normalizeCode, OtpInput, type OtpInputPattern, type OtpInputProps } from "./components/OtpInput.ts"
 export { Pagination, type PaginationProps, paginationRange } from "./components/Pagination.ts"
 export { PasswordInput, type PasswordInputProps } from "./components/PasswordInput.ts"

@@ -49,6 +49,7 @@ Pick the first pattern that fits. Native first: the browser's own focus handling
 
 **D. An input with a popup list** (Autocomplete, Command, Token Input, Date Picker, Listbox-in-a-field): copy `Combobox.ts`. Focus never leaves the input: the highlighted option is announced with `aria-activedescendant`, so no focus commands run. The list is `popover("manual", model.open)`, since the component opens and closes it. Options get `pointerdown` with `preventDefault: "always"` so a press keeps focus in the input. The Model holds the typed text while editing (`query: null` shows the picked label), `open` and the highlight; the app owns the picked value (`Picked({ value })`) and can filter remotely from `Searched({ query })`.
 
+- A field that must not send while the user types (commit on blur or Enter, like NumberInput) can't be a pure view helper: the host writes the model's value back after every `input`. Keep the draft text in a small inner `Html.component` (see `NumberInputControl`), keyed by the field's `id`, and keep a view helper as the public API.
 - An `Html.component` with both `props` and `slots` doesn't type-check (TS2589, "excessively deep"). Take content as data in props, or keep the markup in a view helper.
 
 ## Testing notes
