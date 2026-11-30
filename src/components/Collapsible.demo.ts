@@ -37,7 +37,7 @@ export const Demo = Html.component({
           h.p.class("demo-note").children("Only change these when support asks you to."),
           h.div.style({ display: "grid", gap: "12px" }).children(
             Switch(h, { label: "Debug", checked: model.debug, onChange: (on) => Message.ToggledDebug({ on }) }),
-            Switch(h, { label: "Sync", description: "Keep apps in sync on every device.", checked: model.sync, onChange: (on) => Message.ToggledSync({ on }) })
+            Switch(h, { id: "demo-collapsible-sync", label: "Sync", description: "Keep apps in sync on every device.", checked: model.sync, onChange: (on) => Message.ToggledSync({ on }) })
           )
         ]
       }),

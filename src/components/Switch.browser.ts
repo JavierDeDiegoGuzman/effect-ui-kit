@@ -19,6 +19,13 @@ describe("Switch in a browser", () => {
     await close()
   })
 
+  it("a description describes the switch and is not part of its name", async () => {
+    const { page, close } = await open()
+    const sync = (await ax(page, "switch", "Sync"))[0]!
+    expect(sync.description).toBe("Keep apps in sync on every device.")
+    await close()
+  })
+
   it("a disabled switch is skipped by Tab", async () => {
     const { page, close } = await open()
     await page.getByRole("switch", { name: "Sync" }).focus()

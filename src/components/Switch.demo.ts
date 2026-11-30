@@ -21,7 +21,7 @@ export const Demo = Html.component({
   view: (h, model) =>
     h.div.class("demo-stack").children(
       Switch(h, { label: "Debug", checked: model.debug, onChange: (on) => Message.ToggledDebug({ on }) }),
-      Switch(h, { label: "Sync", description: "Keep apps in sync on every device.", checked: model.sync, onChange: (on) => Message.ToggledSync({ on }) }),
+      Switch(h, { id: "demo-sync", label: "Sync", description: "Keep apps in sync on every device.", checked: model.sync, onChange: (on) => Message.ToggledSync({ on }) }),
       Switch(h, { label: "Disabled", checked: true, disabled: true, onChange: (on) => Message.ToggledSync({ on }) })
     )
 })
