@@ -1,0 +1,6 @@
+.ui-menubar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; box-sizing: border-box; padding: 2px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); font: 400 var(--ui-text)/1.4 var(--ui-font); }
+.ui-menubar-menu { display: inline-block; flex: none; }
+.ui-menubar-trigger { anchor-name: var(--ui-anchor); display: inline-flex; align-items: center; height: 30px; padding: 0 10px; border: 0; border-radius: var(--ui-radius-sm); background: transparent; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+.ui-menubar-trigger:hover { background: var(--ui-hover); }
+.ui-menubar-trigger.is-open { background: var(--ui-subtle); }
+.ui-menubar-trigger:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--ui-ring); }
