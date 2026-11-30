@@ -1,0 +1,18 @@
+.ui-dateinput { display: grid; gap: 6px; width: 100%; font: 400 var(--ui-text)/1.4 var(--ui-font); color: var(--ui-text-color); }
+.ui-dateinput-label { font-size: var(--ui-text-sm); font-weight: 500; line-height: 1.4; }
+.ui-dateinput-box { box-sizing: border-box; display: inline-flex; align-items: center; width: fit-content; max-width: 100%; height: 36px; padding: 0 8px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease); }
+.ui-dateinput:not(.is-disabled) .ui-dateinput-box:hover { border-color: var(--ui-border-strong); }
+.ui-dateinput-box:focus-within { outline: 2px solid var(--ui-ring); outline-offset: 1px; border-color: var(--ui-border-strong); }
+.ui-dateinput-segment { display: inline-block; padding: 2px 1px; border-radius: var(--ui-radius-sm); color: var(--ui-text-color); font-variant-numeric: tabular-nums; text-align: center; cursor: text; outline: none; transition: background var(--ui-duration) var(--ui-ease); }
+.ui-dateinput-segment.is-month, .ui-dateinput-segment.is-day { min-width: 2.2ch; }
+.ui-dateinput-segment.is-year { min-width: 4.4ch; }
+.ui-dateinput-segment:focus { background: var(--ui-subtle); }
+.ui-dateinput-segment.is-empty { color: var(--ui-muted); }
+.ui-dateinput-placeholder { color: var(--ui-muted); }
+.ui-dateinput-literal { padding: 0 1px; color: var(--ui-muted); user-select: none; }
+.ui-dateinput-description, .ui-dateinput-error { margin: 0; font-size: var(--ui-text-sm); line-height: 1.4; }
+.ui-dateinput-description { color: var(--ui-muted); }
+.ui-dateinput-error { color: var(--ui-danger); }
+.ui-dateinput.is-error .ui-dateinput-box { border-color: var(--ui-danger); }
+.ui-dateinput.is-disabled .ui-dateinput-box { cursor: not-allowed; opacity: 0.5; }
+.ui-dateinput.is-disabled .ui-dateinput-segment { cursor: not-allowed; }

@@ -1,0 +1,18 @@
+.ui-timeinput { display: grid; gap: 6px; width: 100%; font: 400 var(--ui-text)/1.4 var(--ui-font); color: var(--ui-text-color); }
+.ui-timeinput-label { font-size: var(--ui-text-sm); font-weight: 500; line-height: 1.4; }
+.ui-timeinput-box { box-sizing: border-box; display: inline-flex; align-items: center; width: fit-content; max-width: 100%; height: 36px; padding: 0 8px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease); }
+.ui-timeinput:not(.is-disabled) .ui-timeinput-box:hover { border-color: var(--ui-border-strong); }
+.ui-timeinput-box:focus-within { outline: 2px solid var(--ui-ring); outline-offset: 1px; border-color: var(--ui-border-strong); }
+.ui-timeinput-segment { display: inline-block; padding: 2px 1px; border-radius: var(--ui-radius-sm); color: var(--ui-text-color); font-variant-numeric: tabular-nums; text-align: center; cursor: text; outline: none; transition: background var(--ui-duration) var(--ui-ease); }
+.ui-timeinput-segment.is-hour, .ui-timeinput-segment.is-minute { min-width: 2.2ch; }
+.ui-timeinput-segment.is-period { min-width: 3ch; }
+.ui-timeinput-segment:focus { background: var(--ui-subtle); }
+.ui-timeinput-segment.is-empty { color: var(--ui-muted); }
+.ui-timeinput-placeholder { color: var(--ui-muted); }
+.ui-timeinput-literal { padding: 0 1px; color: var(--ui-muted); user-select: none; }
+.ui-timeinput-description, .ui-timeinput-error { margin: 0; font-size: var(--ui-text-sm); line-height: 1.4; }
+.ui-timeinput-description { color: var(--ui-muted); }
+.ui-timeinput-error { color: var(--ui-danger); }
+.ui-timeinput.is-error .ui-timeinput-box { border-color: var(--ui-danger); }
+.ui-timeinput.is-disabled .ui-timeinput-box { cursor: not-allowed; opacity: 0.5; }
+.ui-timeinput.is-disabled .ui-timeinput-segment { cursor: not-allowed; }
