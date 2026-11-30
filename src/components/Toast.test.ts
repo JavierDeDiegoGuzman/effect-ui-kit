@@ -94,4 +94,17 @@ describe("Toast", () => {
         .fire(status(), "focusout", { within: false })
         .emitted(ToastEvents.Dismissed())
     }).pipe(Effect.scoped, Effect.runSync))
+
+  it("the pointer leaving while focus is still inside keeps it; it goes when focus leaves too", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(Toast, toast)
+      s.keepPending(WaitBeforeDismissal)
+        .fire(status(), "focusin", { within: true })
+        .fire(status(), "pointerenter")
+        .resolve(WaitBeforeDismissal, ToastMessage.Elapsed())
+        .fire(status(), "pointerleave")
+        .expectNone()
+        .fire(status(), "focusout", { within: false })
+        .emitted(ToastEvents.Dismissed())
+    }).pipe(Effect.scoped, Effect.runSync))
 })

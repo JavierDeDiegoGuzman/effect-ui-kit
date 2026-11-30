@@ -77,9 +77,11 @@ export const ToastEvents = UiSchema.TaggedEnum({
 })
 
 export const ToastModel = Schema.Struct({
-  /** The pointer or focus is inside: the timer is paused. */
-  hovered: Schema.Boolean,
-  /** The timer ran out while paused, so leaving dismisses. */
+  /** The pointer is over the toast: the timer is paused. */
+  pointer: Schema.Boolean,
+  /** Focus is inside the toast: the timer is paused. */
+  focus: Schema.Boolean,
+  /** The timer ran out while paused: the toast goes once neither holds it. */
   expired: Schema.Boolean
 })
 export type ToastModel = typeof ToastModel.Type
@@ -113,24 +115,27 @@ export const Toast = Html.component({
   restore: false
 }).make({
   init: ($) => {
-    const step = $.set({ hovered: false, expired: false })
+    const step = $.set({ pointer: false, focus: false, expired: false })
     const duration = $.props.duration ?? 5000
     return duration > 0 ? step.run(WaitBeforeDismissal.make({ ms: duration })) : step
   },
   update: ($, message) => {
-    // `expired` is cleared so leaving again can't dismiss a toast twice.
-    const leave = () =>
-      $.model.expired
-        ? $.evolve({ hovered: false, expired: false }).emit(ToastEvents.Dismissed())
-        : $.evolve({ hovered: false })
-    const enter = () => $.model.hovered ? $.model : $.evolve({ hovered: true })
+    // Pointer and focus pause it separately: leaving with the pointer while focus is
+    // still inside keeps it. `expired` is cleared so it can't be dismissed twice.
+    const release = (field: "pointer" | "focus") => {
+      const other = field === "pointer" ? $.model.focus : $.model.pointer
+      return $.model.expired && !other
+        ? $.evolve({ [field]: false, expired: false }).emit(ToastEvents.Dismissed())
+        : $.evolve({ [field]: false })
+    }
+    const hold = (field: "pointer" | "focus") => $.model[field] ? $.model : $.evolve({ [field]: true })
     return ToastMessage.match(message, {
       // Paused: remember it ran out, so leaving dismisses. Otherwise it goes now.
-      Elapsed: () => $.model.hovered ? $.evolve({ expired: true }) : $.emit(ToastEvents.Dismissed()),
-      PointerEntered: enter,
-      PointerLeft: leave,
-      FocusEntered: enter,
-      FocusLeft: leave,
+      Elapsed: () => $.model.pointer || $.model.focus ? $.evolve({ expired: true }) : $.emit(ToastEvents.Dismissed()),
+      PointerEntered: () => hold("pointer"),
+      PointerLeft: () => release("pointer"),
+      FocusEntered: () => hold("focus"),
+      FocusLeft: () => release("focus"),
       ClickedAction: () => $.emit(ToastEvents.Acted()),
       ClickedDismiss: () => $.emit(ToastEvents.Dismissed())
     })
