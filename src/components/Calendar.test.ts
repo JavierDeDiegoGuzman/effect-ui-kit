@@ -337,4 +337,15 @@ describe("Calendar", () => {
         .keydown(day("2026-12-02"), "ArrowRight", { ctrl: true }).expectIgnored()
         .keydown(day("2026-12-02"), "ArrowRight", { alt: true }).expectIgnored()
     }).pipe(Effect.scoped, Effect.runSync))
+
+  it("autoFocus focuses the day with the tab stop when it mounts", () =>
+    Effect.gen(function*() {
+      const s = yield* HtmlScene.make(Calendar, { ...props, value: ["2026-12-20"], autoFocus: true })
+      s.check(({ pending }) =>
+        assert.deepStrictEqual(
+          pending.map((entry) => (entry.command.args as { readonly ref: { readonly key: string } }).ref.key),
+          [CalendarDayRef.at("2026-12-20").key]
+        )
+      ).resolve(HtmlCommand.Focus, { found: true })
+    }).pipe(Effect.scoped, Effect.runSync))
 })

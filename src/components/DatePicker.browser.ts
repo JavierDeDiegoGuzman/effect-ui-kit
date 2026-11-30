@@ -25,22 +25,13 @@ describe("DatePicker in a browser", () => {
     await close()
   })
 
-  it("the button opens a dialog with a grid, and Tab enters it on the selected day", async () => {
+  it("the button opens a dialog with a grid and focus lands on the selected day", async () => {
     const { page, errors, close } = await open()
     await trigger(page).click()
     await settle(page)
     expect(await dialog(page)).toHaveLength(1)
     expect(await ax(page, "grid", /December 2026/)).toHaveLength(1)
-    // The days belong to the Calendar child, so the parent can't move focus
-    // onto one when the popup opens: focus stays on the button. Tab goes to
-    // the calendar's month button (Previous is disabled at min), then to the
-    // day with the tab stop.
-    await expectFocus(page, "button", "Choose date")
-    await press(page, "Tab")
-    await settle(page)
-    await expectFocus(page, "button", "Next month")
-    await press(page, "Tab")
-    await settle(page)
+    // The calendar mounts as the popup opens and focuses its own tab-stop day (autoFocus).
     await expectFocus(page, "button", "Saturday, December 12, 2026")
     expect(errors).toEqual([])
     await close()
@@ -49,8 +40,6 @@ describe("DatePicker in a browser", () => {
   it("Enter on a day picks it, closes the popup and focuses the field", async () => {
     const { page, close } = await open()
     await trigger(page).click()
-    await settle(page)
-    await press(page, "Tab", "Tab")
     await settle(page)
     await expectFocus(page, "button", "Saturday, December 12, 2026")
     await press(page, "ArrowRight")
@@ -105,6 +94,18 @@ describe("DatePicker in a browser", () => {
     await expect(status(page, "demo-datepicker-spanish-status")).resolves.toBe("Fecha: 2026-12-25")
     await expect(spanish.inputValue()).resolves.toBe("25 dic 2026")
     expect(errors).toEqual([])
+    await close()
+  })
+
+  it("a typed date in another month opens the calendar on that month", async () => {
+    const { page, close } = await open()
+    await field(page).fill("1/15/2027")
+    await press(page, "Enter")
+    await settle(page)
+    await trigger(page).click()
+    await settle(page)
+    expect(await ax(page, "grid", /January 2027/)).toHaveLength(1)
+    await expectFocus(page, "button", "Friday, January 15, 2027")
     await close()
   })
 })

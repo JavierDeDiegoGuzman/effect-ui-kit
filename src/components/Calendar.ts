@@ -56,7 +56,9 @@ export const CalendarProps = Schema.Struct({
   /** The first day of the week: 0 for Sunday, 1 for Monday. Defaults to 1. */
   weekStartsOn: Schema.optional(Schema.Literals([0, 1])),
   /** Today's ISO date, for the current-day mark. Defaults to the local date. */
-  today: Schema.optional(Schema.String)
+  today: Schema.optional(Schema.String),
+  /** Focus the day with the tab stop when the calendar mounts (a popup that just opened, like DatePicker's). */
+  autoFocus: Schema.optional(Schema.Boolean)
 })
 export type CalendarProps = typeof CalendarProps.Type
 
@@ -204,7 +206,8 @@ export const Calendar = Html.component({
     const props = $.props
     // Start on the selected date's month, else today's, never outside min and max.
     const focused = clampDate(props.value[0] ?? props.today ?? todayIso(), props.min, props.max)
-    return { month: focused.slice(0, 7), focused, pendingStart: null }
+    const step = $.set({ month: focused.slice(0, 7), focused, pendingStart: null })
+    return props.autoFocus === true ? step.run(HtmlCommand.focus(CalendarDayRef.at(focused), silent)) : step
   },
   update: ($, message) => {
     const props = $.props

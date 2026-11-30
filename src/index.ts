@@ -50,6 +50,16 @@ export {
 } from "./components/Combobox.ts"
 export { Command, CommandEvents, CommandGroup, CommandItem, CommandProps } from "./components/Command.ts"
 export {
+  DatePicker,
+  datePickerCalendarId,
+  DatePickerEvents,
+  DatePickerInput,
+  datePickerPopupId,
+  DatePickerProps,
+  formatDateText,
+  parseDateText
+} from "./components/DatePicker.ts"
+export {
   DateInput,
   DateInputControl,
   DateInputControlEvents,

@@ -347,7 +347,8 @@ export const DatePicker = Html.component({
           .popover("auto", model.open)
           .on("toggle", ({ open }) => DatePickerMessage.ToggledPopup({ open }))
           .children(
-            Calendar(h, {
+            // Mounted each time the popup opens: it starts on the value's month and focuses its day.
+            model.open && Calendar(h, {
               key: "calendar",
               props: {
                 id: datePickerCalendarId(props.id),
@@ -359,7 +360,8 @@ export const DatePicker = Html.component({
                 disabledDates: props.disabledDates,
                 locale: props.locale,
                 weekStartsOn: props.weekStartsOn,
-                today: props.today
+                today: props.today,
+                autoFocus: true
               },
               onEmit: {
                 Changed: ({ value }) => DatePickerMessage.PickedDate({ value: value[0] ?? "" })
