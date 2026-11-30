@@ -1,0 +1,20 @@
+.ui-calendar { display: inline-flex; flex-direction: column; gap: 8px; width: 100%; max-width: 336px; padding: 12px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-lg); background: var(--ui-surface); color: var(--ui-text-color); font: 400 var(--ui-text)/1.4 var(--ui-font); }
+.ui-calendar-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ui-calendar-heading { flex: 1 1 auto; text-align: center; }
+.ui-calendar-title { margin: 0; color: var(--ui-text-color); font: 600 var(--ui-text)/1.4 var(--ui-font); }
+.ui-calendar-nav { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: var(--ui-radius-sm); background: transparent; color: var(--ui-muted); font: 400 18px/1 var(--ui-font); cursor: pointer; transition: background var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease); }
+.ui-calendar-nav:hover:enabled { background: var(--ui-hover); color: var(--ui-text-color); }
+.ui-calendar-nav:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-calendar-nav:disabled { opacity: 0.35; cursor: not-allowed; }
+.ui-calendar-grid { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.ui-calendar-weekday { padding: 0 0 6px; color: var(--ui-muted); font-size: var(--ui-text-sm); font-weight: 500; text-align: center; }
+.ui-calendar-weekday abbr { text-decoration: none; }
+.ui-calendar-cell { padding: 0; text-align: center; }
+.ui-calendar-cell.is-range-middle { background: var(--ui-subtle); }
+.ui-calendar-day { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin: 1px auto; padding: 0; border: 0; border-radius: var(--ui-radius); background: transparent; color: var(--ui-text-color); font: inherit; font-variant-numeric: tabular-nums; cursor: pointer; transition: background var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease); }
+.ui-calendar-day:not(.is-selected):not(.is-disabled):hover { background: var(--ui-hover); }
+.ui-calendar-day:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 1px; }
+.ui-calendar-day.is-outside { color: var(--ui-muted); }
+.ui-calendar-day.is-today { box-shadow: inset 0 0 0 1px var(--ui-border-strong); }
+.ui-calendar-day.is-disabled { opacity: 0.35; text-decoration: line-through; cursor: not-allowed; }
+.ui-calendar-day.is-selected { background: var(--ui-primary); color: var(--ui-primary-text); }
