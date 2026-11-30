@@ -18,7 +18,7 @@ Copy the Switch: `src/components/Switch.ts`, `Switch.css`, `Switch.test.ts`, `Sw
 3. **Native elements first.** Build on `button`, `input` (checkbox, radio, text), `textarea`, `label`, `fieldset`/`legend`. They give keyboard, focus, forms and screen readers for free. Use ARIA only where no native element fits. Radio groups share a `name` so arrow keys move between options.
 4. **Typed props.** Export `interface NameProps<Msg>`. Optional props are `readonly x?: T | undefined` (the repo uses `exactOptionalPropertyTypes`). No `any`.
 5. **CSS.** Class names start with `ui-` and the component name: `.ui-switch`, `.ui-switch-track`. States are classes `is-...` or native pseudo-classes (`:checked`, `:disabled`, `:focus-visible`). Use only the tokens in `src/tokens.css` (`var(--ui-...)`), never fixed colours. Every focusable part shows a `:focus-visible` ring with `--ui-ring`.
-6. **Register it.** Add `@import "./components/Name.css";` to `src/styles.css` and the export to `src/index.ts`.
+6. **Register it** (unless your task says the lead registers it). Add `@import "./components/Name.css";` to `src/styles.css` and the export to `src/index.ts`.
 7. **Test it** in `Name.test.ts` with `HtmlScene` and `HtmlLocator` from `@effect/ui/html/testing`, through a small harness component, like `Switch.test.ts`. Find elements by role and accessible name. Test what a user does (click, type) and what the app receives.
 8. **Demo it** in `Name.demo.ts`: export `title` and `Demo` (an `Html.component` with its own model). The demo page loads every `*.demo.ts` on its own. Show every variant and state.
 

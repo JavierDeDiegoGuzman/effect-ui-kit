@@ -4,6 +4,9 @@ import { Effect, Layer } from "effect"
 import "../src/styles.css"
 import "./demo.css"
 
+// Every component's CSS, so a new component shows styled before it is added to src/styles.css.
+import.meta.glob("../src/components/*.css", { eager: true })
+
 const demos = import.meta.glob<{ title: string; Demo: any }>("../src/components/*.demo.ts", { eager: true })
 const root = document.getElementById("demos")!
 
