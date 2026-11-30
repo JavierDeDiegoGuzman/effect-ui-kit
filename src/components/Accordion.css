@@ -1,0 +1,24 @@
+.ui-accordion { border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); font: 400 var(--ui-text)/1.4 var(--ui-font); interpolate-size: allow-keywords; overflow: hidden; }
+.ui-accordion-item + .ui-accordion-item { border-top: 1px solid var(--ui-border); }
+.ui-accordion-item.is-disabled { opacity: 0.55; }
+.ui-accordion-summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; padding: 10px 14px; box-sizing: border-box; font-weight: 500; list-style: none; cursor: pointer; user-select: none; }
+.ui-accordion-summary::-webkit-details-marker { display: none; }
+.ui-accordion-summary::marker { content: ""; }
+.ui-accordion-item:not(.is-disabled) > .ui-accordion-summary:hover { background: var(--ui-hover); }
+.ui-accordion-summary:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: -2px; border-radius: var(--ui-radius-sm); }
+.ui-accordion-item.is-disabled .ui-accordion-summary { cursor: not-allowed; }
+.ui-accordion-title { min-width: 0; overflow-wrap: anywhere; }
+.ui-accordion-chevron { flex: none; width: 16px; height: 16px; color: var(--ui-muted); transform: rotate(-90deg); transition: transform var(--ui-duration) var(--ui-ease); }
+.ui-accordion-item[open] > .ui-accordion-summary .ui-accordion-chevron { transform: rotate(0deg); }
+.ui-accordion-content { padding: 0 14px 14px; line-height: 1.5; }
+.ui-accordion-content > :first-child { margin-top: 0; }
+.ui-accordion-content > :last-child { margin-bottom: 0; }
+.ui-accordion-content a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+@supports (interpolate-size: allow-keywords) {
+  .ui-accordion-item::details-content { block-size: 0; overflow-y: clip; transition: block-size var(--ui-duration) var(--ui-ease), content-visibility var(--ui-duration) allow-discrete; }
+  .ui-accordion-item[open]::details-content { block-size: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ui-accordion-chevron { transition: none; }
+  .ui-accordion-item::details-content { transition: none; }
+}
