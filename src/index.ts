@@ -209,3 +209,13 @@ export {
   type TextFieldSize,
   type TextFieldType
 } from "./components/TextField.ts"
+export {
+  hasChildren,
+  timeline,
+  visibleRows,
+  Waterfall,
+  WaterfallEvents,
+  WaterfallProps,
+  WaterfallRowRef,
+  WaterfallSpan
+} from "./components/Waterfall.ts"
