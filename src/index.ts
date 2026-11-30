@@ -30,6 +30,14 @@ export { Checkbox, type CheckboxProps } from "./components/Checkbox.ts"
 export { ChoiceList, type ChoiceListOption, type ChoiceListProps } from "./components/ChoiceList.ts"
 export { Collapsible, type CollapsibleProps } from "./components/Collapsible.ts"
 export {
+  Carousel,
+  CarouselEvents,
+  CarouselProps,
+  CarouselSlide,
+  CarouselSlideRef,
+  carouselViewportId
+} from "./components/Carousel.ts"
+export {
   ColorPicker,
   ColorPickerEvents,
   ColorPickerProps,
