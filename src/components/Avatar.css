@@ -1,0 +1,17 @@
+.ui-avatar { position: relative; display: inline-flex; flex: none; align-items: center; justify-content: center; box-sizing: border-box; width: 32px; height: 32px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius-full); background: var(--ui-subtle); color: var(--ui-text-color); font: 600 12px/1 var(--ui-font); vertical-align: middle; }
+.ui-avatar-sm { width: 24px; height: 24px; font-size: 10px; }
+.ui-avatar-lg { width: 40px; height: 40px; font-size: 14px; }
+.ui-avatar-initials { position: absolute; inset: 0; display: grid; place-items: center; border-radius: inherit; user-select: none; }
+.ui-avatar-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.ui-avatar-status { position: absolute; right: 0; bottom: 0; box-sizing: border-box; width: 8px; height: 8px; border-radius: var(--ui-radius-full); background: var(--ui-muted); box-shadow: 0 0 0 2px var(--ui-bg); }
+.ui-avatar-sm .ui-avatar-status { width: 7px; height: 7px; }
+.ui-avatar-lg .ui-avatar-status { width: 10px; height: 10px; }
+.ui-avatar-status-online { background: var(--ui-ok); }
+.ui-avatar-status-away { background: var(--ui-warn); }
+.ui-avatar-status-offline { background: var(--ui-muted); }
+.ui-avatar-group { display: inline-flex; align-items: center; }
+.ui-avatar-group > .ui-avatar { box-shadow: 0 0 0 2px var(--ui-bg); }
+.ui-avatar-group > .ui-avatar + .ui-avatar { margin-left: -8px; }
+.ui-avatar-group > .ui-avatar-sm + .ui-avatar-sm { margin-left: -6px; }
+.ui-avatar-group > .ui-avatar-lg + .ui-avatar-lg { margin-left: -10px; }
+.ui-avatar-group-more { color: var(--ui-muted); }
