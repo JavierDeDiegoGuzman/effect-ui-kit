@@ -36,6 +36,7 @@ export {
   type SegmentedControlProps
 } from "./components/SegmentedControl.ts"
 export { Separator, type SeparatorOrientation, type SeparatorProps } from "./components/Separator.ts"
+export { RangeSlider, type RangeSliderProps, Slider, type SliderMark, type SliderProps } from "./components/Slider.ts"
 export { Switch, type SwitchProps } from "./components/Switch.ts"
 export {
   panelId,
