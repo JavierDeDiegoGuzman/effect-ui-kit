@@ -6,7 +6,9 @@ export { ChoiceList, type ChoiceListOption, type ChoiceListProps } from "./compo
 export { Dialog, dialogDescriptionId, type DialogProps, dialogTitleId } from "./components/Dialog.ts"
 export { Field, fieldControlAttributes, type FieldProps, Label, type LabelProps } from "./components/Field.ts"
 export { Menu, MenuEvents, MenuItem, MenuItemRef, MenuProps, MenuTrigger } from "./components/Menu.ts"
+export { Meter, type MeterProps } from "./components/Meter.ts"
 export { Popover, type PopoverPlacement, type PopoverProps, popoverTitleId } from "./components/Popover.ts"
+export { Progress, type ProgressProps } from "./components/Progress.ts"
 export { RadioGroup, type RadioGroupOption, type RadioGroupProps } from "./components/RadioGroup.ts"
 export {
   SegmentedControl,
