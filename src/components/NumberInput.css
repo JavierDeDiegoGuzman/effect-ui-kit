@@ -1,0 +1,17 @@
+.ui-numberinput { display: grid; grid-template-columns: 34px minmax(0, 1fr) 34px; align-items: stretch; box-sizing: border-box; width: 100%; height: 36px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); font: 400 var(--ui-text)/1.4 var(--ui-font); transition: border-color var(--ui-duration) var(--ui-ease), box-shadow var(--ui-duration) var(--ui-ease); }
+.ui-numberinput:hover:not(.is-disabled) { border-color: var(--ui-border-strong); }
+.ui-numberinput:focus-within { border-color: var(--ui-border-strong); outline: 2px solid var(--ui-ring); outline-offset: 1px; }
+.ui-field.is-error .ui-numberinput { border-color: var(--ui-danger); }
+.ui-numberinput.is-disabled { opacity: 0.5; }
+.ui-numberinput-input { box-sizing: border-box; width: 100%; min-width: 0; height: 100%; margin: 0; padding: 0 2px; border: 0; background: transparent; color: inherit; font: inherit; font-variant-numeric: tabular-nums; text-align: center; appearance: textfield; -moz-appearance: textfield; }
+.ui-numberinput-input::placeholder { color: var(--ui-muted); }
+.ui-numberinput-input:focus { outline: none; }
+.ui-numberinput-input:disabled { cursor: not-allowed; }
+.ui-numberinput-button { display: inline-flex; align-items: center; justify-content: center; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: var(--ui-muted); font: inherit; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: manipulation; transition: background-color var(--ui-duration) var(--ui-ease), color var(--ui-duration) var(--ui-ease); }
+.ui-numberinput-button.is-decrement { border-radius: calc(var(--ui-radius) - 1px) 0 0 calc(var(--ui-radius) - 1px); }
+.ui-numberinput-button.is-increment { border-radius: 0 calc(var(--ui-radius) - 1px) calc(var(--ui-radius) - 1px) 0; }
+.ui-numberinput-button:hover:not(:disabled) { background: var(--ui-hover); color: var(--ui-text-color); }
+.ui-numberinput-button:active:not(:disabled) { background: var(--ui-subtle); }
+.ui-numberinput-button:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: -2px; }
+.ui-numberinput-button:disabled { cursor: not-allowed; opacity: 0.4; }
+.ui-numberinput-glyph { font-size: 16px; line-height: 1; }
