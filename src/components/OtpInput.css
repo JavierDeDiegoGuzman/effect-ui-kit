@@ -1,0 +1,17 @@
+/* The slots draw the code; the native input lies over them, invisible, so it
+   keeps focus, the selection and the keyboard for one field. */
+.ui-otp { position: relative; display: inline-flex; justify-self: start; align-self: start; font: 400 var(--ui-text)/1.4 var(--ui-font); color: var(--ui-text-color); }
+.ui-otp-slots { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ui-otp-slot { box-sizing: border-box; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 48px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); font: 500 20px/1 var(--ui-font-mono); }
+.ui-otp-separator { color: var(--ui-muted); font: 400 16px/1 var(--ui-font-mono); }
+.ui-otp-input { position: absolute; inset: 0; box-sizing: border-box; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: transparent; color: transparent; caret-color: transparent; font: 500 20px/1 var(--ui-font-mono); text-align: left; outline: none; }
+.ui-otp-input::selection { background: transparent; }
+.ui-otp:focus-within .ui-otp-slot.is-active { border-color: var(--ui-border-strong); outline: 2px solid var(--ui-ring); outline-offset: 1px; }
+.ui-otp.is-error .ui-otp-slot { border-color: var(--ui-danger); }
+.ui-otp.is-disabled { opacity: 0.5; }
+.ui-otp.is-disabled .ui-otp-input { cursor: not-allowed; }
+
+@media (max-width: 390px) {
+  .ui-otp-slots { gap: 6px; }
+  .ui-otp-slot { width: 36px; height: 44px; }
+}
