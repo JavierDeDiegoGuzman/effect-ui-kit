@@ -1,0 +1,26 @@
+.ui-rating { --ui-rating-star-size: 20px; display: grid; gap: 8px; margin: 0; padding: 0; border: 0; min-inline-size: 0; font: 400 var(--ui-text)/1.4 var(--ui-font); color: var(--ui-text-color); }
+.ui-rating.is-sm { --ui-rating-star-size: 16px; }
+.ui-rating.is-lg { --ui-rating-star-size: 28px; }
+.ui-rating.is-disabled .ui-rating-stars { opacity: 0.5; }
+.ui-rating-legend { padding: 0; margin: 0; font-size: var(--ui-text-sm); font-weight: 500; }
+.ui-rating-stars { position: relative; display: inline-flex; align-items: center; gap: 2px; width: fit-content; user-select: none; }
+.ui-rating-star { position: relative; display: block; flex: none; width: var(--ui-rating-star-size); height: var(--ui-rating-star-size); }
+.ui-rating-icon { display: block; width: 100%; height: 100%; }
+.ui-rating-outline { position: absolute; inset: 0; color: var(--ui-border-strong); }
+.ui-rating-fill { position: absolute; inset: 0 auto 0 0; width: calc(var(--ui-rating-fill, 0) * 100%); overflow: hidden; color: var(--ui-text-color); }
+.ui-rating-fill .ui-rating-icon { width: var(--ui-rating-star-size); height: var(--ui-rating-star-size); }
+/* The checked score, while no star is hovered: full stars up to it, half on the last. */
+.ui-rating-star.is-full { --ui-rating-fill: 1; }
+.ui-rating-star.is-half { --ui-rating-fill: 0.5; }
+/* Hovering previews the score under the pointer, hiding the checked one. */
+.ui-rating-stars:has(.ui-rating-hit:hover) .ui-rating-star { --ui-rating-fill: 0; }
+.ui-rating-stars:has(.ui-rating-hit:hover) .ui-rating-star:has(~ .ui-rating-star .ui-rating-hit:hover) { --ui-rating-fill: 1; }
+.ui-rating-stars:has(.ui-rating-hit:hover) .ui-rating-star:has(.ui-rating-hit:hover) { --ui-rating-fill: 1; }
+.ui-rating-stars:has(.ui-rating-hit:hover) .ui-rating-star:has(.ui-rating-hit.is-left:hover) { --ui-rating-fill: 0.5; }
+.ui-rating-hit { position: absolute; inset: 0; cursor: pointer; }
+.ui-rating-hit.is-left { inset: 0 50% 0 0; }
+.ui-rating-hit.is-right { inset: 0 0 0 50%; }
+.ui-rating-stars.is-static { cursor: default; }
+.ui-rating.is-disabled .ui-rating-hit { pointer-events: none; cursor: not-allowed; }
+.ui-rating-input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.ui-rating-star:has(.ui-rating-input:focus-visible) { outline: 2px solid var(--ui-ring); outline-offset: 2px; border-radius: var(--ui-radius-sm); }
