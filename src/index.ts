@@ -13,6 +13,15 @@ export { Button, type ButtonProps, type ButtonSize, type ButtonType, type Button
 export { Checkbox, type CheckboxProps } from "./components/Checkbox.ts"
 export { ChoiceList, type ChoiceListOption, type ChoiceListProps } from "./components/ChoiceList.ts"
 export { Collapsible, type CollapsibleProps } from "./components/Collapsible.ts"
+export {
+  Combobox,
+  comboboxListId,
+  ComboboxEvents,
+  ComboboxOption,
+  comboboxOptionId,
+  ComboboxProps,
+  normalizeText
+} from "./components/Combobox.ts"
 export { Dialog, dialogDescriptionId, type DialogProps, dialogTitleId } from "./components/Dialog.ts"
 export { Field, fieldControlAttributes, type FieldProps, Label, type LabelProps } from "./components/Field.ts"
 export { Menu, MenuEvents, MenuItem, MenuItemRef, MenuProps, MenuTrigger } from "./components/Menu.ts"
