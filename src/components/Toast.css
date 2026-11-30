@@ -1,0 +1,35 @@
+/* The region: a popover in the top layer, so a modal dialog can't cover it. */
+.ui-toaster { position: fixed; inset: auto 16px 16px auto; margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; overflow: visible; background: transparent; color: var(--ui-text-color); font: 400 var(--ui-text)/1.4 var(--ui-font); }
+/* A closed popover must still hide, even though the region lays itself out. */
+.ui-toaster:not(:popover-open) { display: none; }
+/* Bottom-centre on a narrow screen, where a corner would leave too little room. */
+@media (max-width: 480px) {
+  .ui-toaster { inset: auto 0 12px 0; padding: 0 16px; align-items: center; }
+}
+
+.ui-toast { display: flex; align-items: flex-start; gap: 10px; box-sizing: border-box; width: min(360px, calc(100vw - 32px)); padding: 10px 12px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); box-shadow: var(--ui-shadow-lg); color: var(--ui-text-color); }
+.ui-toast-content { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.ui-toast-title { font-weight: 600; }
+.ui-toast-text { overflow-wrap: anywhere; }
+.ui-toast-dot { flex: none; width: 8px; height: 8px; margin-top: 6px; border-radius: var(--ui-radius-full); background: var(--ui-muted); }
+.ui-toast-ok .ui-toast-dot { background: var(--ui-ok); }
+.ui-toast-warn .ui-toast-dot { background: var(--ui-warn); }
+.ui-toast-danger { border-color: var(--ui-danger); color: var(--ui-danger); }
+.ui-toast-action { flex: none; align-self: center; height: 26px; padding: 0 10px; border: 1px solid var(--ui-border-strong); border-radius: var(--ui-radius-sm); background: var(--ui-bg); color: var(--ui-text-color); font: 500 var(--ui-text-sm)/1 var(--ui-font); cursor: pointer; }
+.ui-toast-action:hover { background: var(--ui-hover); }
+.ui-toast-action:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-toast-danger .ui-toast-action { color: var(--ui-danger); }
+.ui-toast-dismiss { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: var(--ui-radius-sm); background: transparent; color: var(--ui-muted); font: 400 18px/1 var(--ui-font); cursor: pointer; }
+.ui-toast-dismiss:hover { background: var(--ui-hover); color: var(--ui-text-color); }
+.ui-toast-dismiss:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-toast-danger .ui-toast-dismiss { color: var(--ui-danger); }
+
+/* Enter: rise a little into place. No motion when the user asks for none. */
+@keyframes ui-toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+.ui-toast { animation: ui-toast-in 200ms var(--ui-ease); }
+@media (prefers-reduced-motion: reduce) {
+  .ui-toast { animation: none; }
+}
