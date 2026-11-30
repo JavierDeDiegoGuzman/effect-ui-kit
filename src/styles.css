@@ -38,6 +38,7 @@
 @import "./components/TextField.css";
 @import "./components/Timeline.css";
 @import "./components/Toast.css";
+@import "./components/TokenInput.css";
 @import "./components/Toggle.css";
 @import "./components/ToggleGroup.css";
 @import "./components/Toolbar.css";

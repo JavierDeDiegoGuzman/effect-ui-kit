@@ -87,6 +87,7 @@ export {
   WaitBeforeDismissal
 } from "./components/Toast.ts"
 export { Timeline, TimelineEvent, TimelineEventRef, TimelineProps } from "./components/Timeline.ts"
+export { TokenInput, TokenInputEvents, TokenInputProps, TokenInputSuggestion } from "./components/TokenInput.ts"
 export { Toggle, type ToggleProps, type ToggleSize } from "./components/Toggle.ts"
 export {
   ToggleGroup,
