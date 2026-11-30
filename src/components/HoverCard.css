@@ -1,0 +1,21 @@
+.ui-hovercard-root { display: inline-block; }
+.ui-hovercard-link { anchor-name: var(--ui-anchor); color: var(--ui-text-color); text-decoration: underline; text-decoration-color: var(--ui-border-strong); text-underline-offset: 2px; border-radius: var(--ui-radius-sm); }
+.ui-hovercard-link:hover { text-decoration-color: currentColor; }
+.ui-hovercard-link:focus-visible { outline: 2px solid var(--ui-ring); outline-offset: 2px; }
+.ui-hovercard { position-anchor: var(--ui-anchor); position: fixed; inset: auto; margin: 8px; box-sizing: border-box; width: 280px; max-width: calc(100vw - 16px); padding: 14px; border: 1px solid var(--ui-border); border-radius: var(--ui-radius); background: var(--ui-surface); color: var(--ui-text-color); box-shadow: var(--ui-shadow-lg); font: 400 var(--ui-text)/1.5 var(--ui-font); overflow: visible; position-try-fallbacks: flip-block, flip-inline; transition: opacity var(--ui-duration) var(--ui-ease) 500ms; }
+.ui-hovercard:popover-open { display: grid; gap: 12px; }
+@starting-style {
+  .ui-hovercard:popover-open { opacity: 0; }
+}
+.ui-hovercard-bottom { position-area: bottom; }
+.ui-hovercard-top { position-area: top; }
+.ui-hovercard-left { position-area: left; }
+.ui-hovercard-right { position-area: right; }
+/* A bridge over the gap to the link, so the pointer crosses it without leaving the root. */
+.ui-hovercard::before { content: ""; position: absolute; top: -9px; right: 0; left: 0; height: 9px; }
+.ui-hovercard-top::before { top: auto; bottom: -9px; }
+.ui-hovercard-left::before { top: 0; right: -9px; bottom: 0; left: auto; width: 9px; height: auto; }
+.ui-hovercard-right::before { top: 0; right: auto; bottom: 0; left: -9px; width: 9px; height: auto; }
+@media (prefers-reduced-motion: reduce) {
+  .ui-hovercard { transition: none; }
+}
